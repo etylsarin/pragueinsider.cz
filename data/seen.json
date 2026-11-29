@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "entries": {
     "0048a9286f123fef": {
       "url": "https://www.praha5.cz/pozor-na-vyluku-v-nadrazni",
@@ -855,6 +855,13 @@
       "source": "Zdopravy.cz",
       "firstSeen": "2026-10-17",
       "usedInPost": "smichov-station-halfway-platforms-open"
+    },
+    "7c4e269319ea0fc4": {
+      "url": "https://zdopravy.cz/promena-ruzyne-muze-zacit-parkovaci-dum-za-16-miliardy-ma-zhotovitele-309110",
+      "title": "Proměna Ruzyně může začít. Parkovací dům za 1,6 miliardy má zhotovitele",
+      "source": "Zdopravy.cz",
+      "firstSeen": "2026-11-29",
+      "usedInPost": "airport-parking-house-b-gemo-contract"
     },
     "7c9e1a55af8f95ef": {
       "url": "https://www.praha1.cz/zlata-ulicka-prokoukne-restauratori-zacali-s-obnovou-fasad-barevnych-domecku",
