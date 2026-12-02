@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-29",
+  "updated": "2026-12-02",
   "entries": {
     "0048a9286f123fef": {
       "url": "https://www.praha5.cz/pozor-na-vyluku-v-nadrazni",
@@ -386,6 +386,13 @@
       "source": "ČT24 (ČTK)",
       "firstSeen": "2026-09-22",
       "usedInPost": "metro-d-libus-station-permit"
+    },
+    "348e02b30335bf93": {
+      "url": "https://zdopravy.cz/nakladove-nadrazi-zizkov-se-promeni-v-nove-centrum-mesta-praha-uz-v-soutezi-hleda-jeho-podobu-309568",
+      "title": "Nákladové nádraží Žižkov se promění v nové centrum města. Praha začala v soutěži hledat jeho podobu",
+      "source": "Zdopravy.cz",
+      "firstSeen": "2026-12-02",
+      "usedInPost": "zizkov-freight-station-competition-conditions"
     },
     "35292172861cec20": {
       "url": "https://praguemorning.cz/prague-industrial-palace-reopening",
@@ -1107,6 +1114,13 @@
       "source": "Zdopravy.cz",
       "firstSeen": "2026-10-21",
       "usedInPost": "tsk-takes-over-traffic-signals"
+    },
+    "9e9c6580776d876e": {
+      "url": "https://zdopravy.cz/z-kladna-do-prahy-pres-semmering-kraj-schvalil-nasazeni-jednotek-bemu-pomohou-pri-cekani-na-modernizaci-309613",
+      "title": "Z Kladna do Prahy přes Semmering. Kraj schválil nasazení jednotek BEMU, pomohou při čekání na modernizaci",
+      "source": "Zdopravy.cz",
+      "firstSeen": "2026-12-02",
+      "usedInPost": "kladno-trains-via-prague-semmering-bemu-2029"
     },
     "9ec0c6f0607ab71a": {
       "url": "https://praha.camp/magazin/detail/camp-miri-do-karlina-nove-zazemi-najde-v-postindustrialnim-arealu",

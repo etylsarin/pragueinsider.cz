@@ -1,13 +1,13 @@
-# Scan log — 2026-11-29
+# Scan log — 2026-12-02
 
-Scanned `2026-11-29T06:05:01.593Z`, window 21 days.
+Scanned `2026-12-02T06:05:28.386Z`, window 21 days.
 
 ## Sources
 
 - ✓ **praha.camp (CAMP)** — 3 new of 40 (0 off-topic, 0 covered, 37 outside window)
 - ✓ **IPR Praha** — 1 new of 24 (0 off-topic, 0 covered, 23 outside window)
-- ✓ **Dopravní podnik hl. m. Prahy** — 4 new of 10 (0 off-topic, 0 covered, 6 outside window)
-- ✓ **PID / ROPID** — 2 new of 10 (6 off-topic, 0 covered, 2 outside window)
+- ✓ **Dopravní podnik hl. m. Prahy** — 3 new of 10 (0 off-topic, 0 covered, 7 outside window)
+- ✓ **PID / ROPID** — 2 new of 10 (5 off-topic, 0 covered, 3 outside window)
 - ✓ **Klub Za starou Prahu** — 1 new of 10 (0 off-topic, 0 covered, 9 outside window)
 - ✗ **archiweb.cz** — HTTP 429
 - ✗ **Stavba** — fetch failed
@@ -18,55 +18,51 @@ Scanned `2026-11-29T06:05:01.593Z`, window 21 days.
 - ✓ **iROZHLAS** — 0 new of 40 (40 off-topic, 0 covered, 0 outside window)
 - ✓ **Prague Morning** — 0 new of 10 (10 off-topic, 0 covered, 0 outside window)
 - ✓ **Expats.cz** — 0 new of 25 (25 off-topic, 0 covered, 0 outside window)
-- ✓ **Městské části** — 6 new of 32 (26 off-topic, 0 covered, 0 outside window)
-- ✓ **Prague City Tourism** — 0 new of 10 (5 off-topic, 0 covered, 5 outside window)
+- ✓ **Městské části** — 5 new of 33 (28 off-topic, 0 covered, 0 outside window)
+- ✓ **Prague City Tourism** — 0 new of 10 (3 off-topic, 0 covered, 7 outside window)
 
-## Candidates — 22 in 21 clusters
+## Candidates — 20 in 18 clusters
 
-1. `25` transport — Významná dopravní opatření v Praze 4 související se stavbou metra D a dalšími návaznými projekty
-2. `24` architecture — Přehled akcí na tento týden
-3. `22` public-space — Na kluzišti se proháněl i Asterix s Obelixem
-4. `20` public-space — Revitalizace Kampy má začít v březnu 2027. Park zůstane průchozí
-5. `19` transport — Další nové tramvaje a autem do centra jen s parkovacím oprávněním. Šéf pražské dopravy popisuje své plány
-6. `19` transport — PID posílí pražskou MHD během adventních víkendů, častěji pojedou také autobusy na letiště
-7. `17` architecture _[2 sources]_ — Knižní hostina v industriální hale. Centrum architektury a městského plánování otevírá nové prostory v Karlíně
-8. `17` transport — Vánoční flotila DPP i letos rozzáří Prahu. Do pražských ulic vyjede v sobotu 28. listopadu
-9. `16` transport — Obrazem: Od historických tramvají po trolejbus. Prahou projela vánoční flotila
-10. `14` transport — Proměna Ruzyně může začít. Parkovací dům za 1,6 miliardy má zhotovitele
-11. `14` transport — Změny ve vedení dozorčí rady DPP
-12. `14` transport — Mobilní informační centrum PID Point: Jízdní řády na listopad a prosinec
-13. `14` transport — Dopravní opatření v pražské MHD v souvislosti s veřejnými akcemi 15. a 17. listopadu
-14. `14` planning — Čím lépe pochopíme, co se děje za Prahou, tím lépe dokážeme plánovat uvnitř metropole, říká ředitel Sekce metropolitního plánování Michal Leňo
-15. `12` planning — Praha 5 má nové vedení
-16. `11` transport — Od řízení pražského metra k řízení provozu v RegioJetu. Ptejte se provozního ředitele Davida Philippa
-17. `10` transport — Ani letenky za pár stovek zřejmě nestačily. Ryanair vyřadil z nabídky linku z Prahy do Poznaně
-18. `10` public-space — Ošetření stromů na Ortenově náměstí
-19. `10` development — Praha 7 zlepšuje dostupnost lékařské péče
-20. `10` planning — PONDĚLKY • Jane Jacobs a Nový urbanismus
-21. `9` development — Město jako houba: Kam zmizí déšť, když zaprší?
+1. `34` transport — Nákladové nádraží Žižkov se promění v nové centrum města. Praha začala v soutěži hledat jeho podobu
+2. `30` architecture _[3 sources]_ — Centrum architektury a městského plánování otevírá nové prostory v Karlíně
+3. `19` transport — PID posílí pražskou MHD během adventních víkendů, častěji pojedou také autobusy na letiště
+4. `18` transport — Z Kladna do Prahy přes Semmering. Kraj schválil nasazení jednotek BEMU, pomohou při čekání na modernizaci
+5. `18` transport — Na pražském hlavním nádraží byl krátce zastaven provoz. Vypadlo zabezpečovací zařízení
+6. `17` transport — Scheinherr: Zastavení prací na Libeňském soumostí mi trhá srdce inženýra. U Výtoňského mostu se obávám obcházení zákona
+7. `17` transport — Vánoční flotila DPP i letos rozzáří Prahu. Do pražských ulic vyjede v sobotu 28. listopadu
+8. `14` transport — Změny ve vedení dozorčí rady DPP
+9. `14` transport — Dopravní opatření v pražské MHD v souvislosti s veřejnými akcemi 15. a 17. listopadu
+10. `13` planning — Na radnici zavítali bývalí zaměstnanci
+11. `13` transport — Mobilní informační centrum PID Point: Jízdní řády na prosinec
+12. `12` planning — Praha 5 má nové vedení
+13. `11` public-space — Pokácení lípy na Alšově nábřeží
+14. `10` transport — V Praze končí omezení, které komplikovalo provoz na severu. Cínovecká bude do večera průjezdná
+15. `10` public-space — Ošetření stromů na Ortenově náměstí
+16. `10` planning — PONDĚLKY • Jane Jacobs a Nový urbanismus
+17. `9` development — Jak chutná, voní a svítí advent ve městě? Objevte ho s kalendářem CAMPu
+18. `9` development — Město jako houba: Kam zmizí déšť, když zaprší?
 
 
 ## Decisions
 
-Wrote 1, released 1 (`airport-parking-house-b-gemo-contract`, transport, featured as the day's lead). Queue now empty.
+Wrote 2, released 2 (`zizkov-freight-station-competition-conditions`, architecture, featured as the day's lead; `kladno-trains-via-prague-semmering-bemu-2029`, transport). Queue now empty.
 
 Wrote:
-- Prague Airport awards parking house B to GEMO, CZK 1.6bn excl. VAT, design & build (Zdopravy, 28 Nov) — a signed contractor for the first building of the forecourt rebuild, with a new MHD terminal on its ground floor; works start early 2027 (slipped from autumn 2026). Single outlet relaying the airport's announcement, attributed as such. Pinned to the Terminál 2 gazetteer point (same as the October Skywalk article); the site is the surface car park between the Courtyard by Marriott and T2, which Nominatim could not resolve. The day's one transport story.
+- Žižkov freight station: city council approves conditions of an open two-stage competition run by TCP (Zdopravy, 30 Nov) — a decision with money (CZK 7.65m prizes), dates (phase 1 by 31 May 2027, result Dec 2027) and a brief for the city's own listed building. Single outlet, attributed. Pinned to the gazetteer's freight-yard point.
+- Central Bohemia approves BEMU 145 units for Prague–Kladno from 2029, routed via the Prague Semmering (Zdopravy, 30 Nov) — regional assembly decision changing how the Kladno service enters Prague. The day's one transport story. A route, not a site, so no pin.
 
 Source errors:
-- archiweb.cz — HTTP 429 again (also 25, 26, 27 Nov). Rate-limited, not markup.
-- Stavba, ArchDaily, Dezeen — "fetch failed" on every run since PR #40 added them. Almost certainly missing from the environment egress allowlist; needs a human.
+- archiweb.cz — HTTP 429 again (also 25, 26, 27, 29 Nov). Rate-limited, not markup.
+- Stavba, ArchDaily, Dezeen — "fetch failed" again, every run since PR #40 added them. Almost certainly missing from the environment egress allowlist; needs a human.
 
 Skipped:
-- Adam Scheinherr interview on his plans (Zdopravy, 28 Nov) — intentions of a new deputy mayor, nothing decided; write the decisions when they come.
-- RegioJet operations director Q&A, Ryanair drops Prague–Poznań — operator business.
-- Kampa revitalisation from March 2027 (Praha 1) — schedule for a contract covered 18 Sep; write at construction start.
-- Praha 7 building permit for doctors' surgeries in Janovského — local service fit-out; would not matter to a reader in another district.
-- Change of DPP supervisory board chair — people, no decision.
-- PID advent weekend reinforcements, DPP Christmas fleet (two items), PID Point timetable, 15/17 Nov MHD measures — seasonal, notices, past diversions.
-- Metro D traffic measures in Praha 4 (DPP, 10 Nov) — covered 11 Nov.
-- CAMP opens new Karlín premises (IPR + CAMP) — institution talking about itself; the move was covered 2 Oct.
-- Praha 5 new leadership — borough politics, no built-environment decision.
-- Praha 5 events list, Praha 5 rink, Za starou Prahu Jane Jacobs lecture — events.
-- Michal Leňo interview, "Město jako houba" (CAMP) — features; nothing decided.
-- Ortenovo náměstí tree care (Praha 7) — routine maintenance.
+- Scheinherr on halting work on the Libeň bridge complex and Výtoň (Zdopravy, 28 Nov) — a deputy mayor's views in interview; the halt itself was covered 19 Nov.
+- Praha hl. n. signalling outage (Zdopravy) — incident.
+- Cínovecká restriction ends early (Zdopravy) — temporary disruption.
+- CAMP opens Karlín premises (Praha 8, IPR, CAMP; 3 sources) — institution talking about itself; the move was covered 2 Oct.
+- PID advent weekend reinforcements, DPP Christmas fleet, PID Point timetable, 15/17 Nov MHD measures — seasonal, notices, past diversions.
+- Change of DPP supervisory board chair, Praha 5 new leadership — people, no built-environment decision.
+- Praha 5 former staff reunion, Za starou Prahu Jane Jacobs lecture, CAMP advent calendar — events.
+- Alšovo nábřeží dead lime felled and replaced (Praha 1), Ortenovo náměstí tree care (Praha 7) — routine maintenance.
+- "Město jako houba" (CAMP) — feature; nothing decided.
+
