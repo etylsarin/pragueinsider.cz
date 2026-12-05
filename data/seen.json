@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "entries": {
     "0048a9286f123fef": {
       "url": "https://www.praha5.cz/pozor-na-vyluku-v-nadrazni",
@@ -184,6 +184,13 @@
       "firstSeen": "2026-10-04",
       "usedInPost": "airport-departure-charge-six-percent"
     },
+    "1acb3d93c2c612b5": {
+      "url": "https://zdopravy.cz/proste-se-rozhodli-to-zbourat-verdikt-sz-o-vytoni-vyvolal-bouri-odpurci-chystaji-roky-sporu-310125",
+      "title": "Prostě se rozhodli to zbourat. Verdikt SŽ o Výtoni vyvolal bouři, odpůrci chystají roky sporů",
+      "source": "Zdopravy.cz",
+      "firstSeen": "2026-12-05",
+      "usedInPost": "vyton-bridge-three-track-replacement"
+    },
     "1ba18e9d616b907c": {
       "url": "https://www.expats.cz/czech-news/article/prague-begins-planning-permanent-memorial-to-charles-university-victims",
       "title": "Prague begins planning permanent memorial to Charles University victims",
@@ -330,6 +337,13 @@
       "source": "praha.camp (CAMP)",
       "firstSeen": "2026-08-01",
       "usedInPost": "cooling-prague-before-air-conditioning"
+    },
+    "2b74fb7c56f84f1b": {
+      "url": "https://zdopravy.cz/zive-sprava-zeleznic-predstavuje-finalni-rozhodnuti-o-budoucnosti-mostu-na-vytoni-310096",
+      "title": "Nový tříkolejný most a úprava vzhledu. Správa železnic představila finální rozhodnutí o Výtoni",
+      "source": "Zdopravy.cz",
+      "firstSeen": "2026-12-05",
+      "usedInPost": "vyton-bridge-three-track-replacement"
     },
     "2b8ff04a73592fd1": {
       "url": "https://zdopravy.cz/velky-vypadek-cityelefantu-v-praze-na-casti-spoju-jezdi-misto-dvou-jednotek-jen-jedna-298628",
