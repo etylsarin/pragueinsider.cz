@@ -1,6 +1,6 @@
-# Scan log — 2026-12-06
+# Scan log — 2026-12-07
 
-Scanned `2026-12-06T06:05:28.372Z`, window 21 days.
+Scanned `2026-12-07T06:05:34.330Z`, window 21 days.
 
 ## Sources
 
@@ -12,21 +12,21 @@ Scanned `2026-12-06T06:05:28.372Z`, window 21 days.
 - ✗ **archiweb.cz** — HTTP 429
 - ✓ **Stavba** — 12 new of 20 (0 off-topic, 0 covered, 8 outside window)
 - ✓ **ArchDaily** — 0 new of 18 (0 off-topic, 0 covered, 18 outside window)
-- ✓ **Dezeen** — 1 new of 40 (0 off-topic, 0 covered, 39 outside window)
+- ✓ **Dezeen** — 0 new of 40 (0 off-topic, 0 covered, 40 outside window)
 - ✓ **Zdopravy.cz** — 5 new of 40 (33 off-topic, 2 covered, 0 outside window)
 - ✓ **ČT24 — Praha** — 0 new of 10 (10 off-topic, 0 covered, 0 outside window)
-- ✓ **iROZHLAS** — 0 new of 40 (40 off-topic, 0 covered, 0 outside window)
+- ✓ **iROZHLAS** — 1 new of 40 (39 off-topic, 0 covered, 0 outside window)
 - ✓ **Prague Morning** — 1 new of 10 (9 off-topic, 0 covered, 0 outside window)
 - ✓ **Expats.cz** — 0 new of 25 (25 off-topic, 0 covered, 0 outside window)
-- ✓ **Městské části** — 8 new of 34 (26 off-topic, 0 covered, 0 outside window)
+- ✓ **Městské části** — 7 new of 33 (26 off-topic, 0 covered, 0 outside window)
 - ✓ **Prague City Tourism** — 0 new of 10 (4 off-topic, 0 covered, 6 outside window)
 
-## Candidates — 37 in 34 clusters
+## Candidates — 36 in 34 clusters
 
 1. `39` architecture — Praha hledá architekty pro konverzi Nákladového nádraží Žižkov
 2. `37` development — Nová městská čtvrť na místě letňanské Avie
 3. `32` development — Cihla ve dvou směrech: bytový dům v Nové Waltrovce
-4. `30` architecture _[4 sources]_ — Centrum architektury a městského plánování otevírá nové prostory v Karlíně
+4. `30` architecture _[3 sources]_ — Město k nakousnutí. CAMP otevírá nové prostory v Karlíně
 5. `30` architecture — Libeň mezi ulicí a dvorem
 6. `28` architecture — Nová Českomoravská: proměna stanice i jejího okolí
 7. `27` architecture — Secesní byt na nábřeží
@@ -40,7 +40,7 @@ Scanned `2026-12-06T06:05:28.372Z`, window 21 days.
 15. `19` architecture — Renesanční Praha královny Anny Jagellonské
 16. `17` transport — Vánoční flotila DPP i letos rozzáří Prahu. Do pražských ulic vyjede v sobotu 28. listopadu
 17. `15` transport — Provizoriu se snažíme vyhnout. Výměna konstrukce bude rychlá, říká šéf přípravy nového mostu na Výtoni
-18. `15` transport — Den D pro Výtoňský most: SŽ oznámí plánovaný postup, ten však nejspíše rozpoutá další spory
+18. `15` transport — Souběh uzavírek způsobil na severu Prahy kolony. Tohle už se opravdu nestane, slibuje Hájek z TSK
 19. `15` public-space — Rozsvěcení vánočních stromků v Praze 1
 20. `14` transport — Změny ve vedení dozorčí rady DPP
 21. `13` transport — Potřebujeme ho na obranu území. Do boje za nový most na Výtoni se zapojila i armáda
@@ -48,7 +48,7 @@ Scanned `2026-12-06T06:05:28.372Z`, window 21 days.
 23. `13` development — Vedení Prahy 5 představilo ředitelům škol priority
 24. `13` planning — Na radnici zavítali bývalí zaměstnanci
 25. `13` transport — Mobilní informační centrum PID Point: Jízdní řády na prosinec
-26. `12` architecture — B2 Architecture turns North Korean defector testimonies into Prague exhibition
+26. `12` transport — Konec pevně přidělených nástupišť na Florenci. Cestující se nově musí řídit tabulemi
 27. `11` public-space — Pokácení lípy na Alšově nábřeží
 28. `10` architecture — TZ: Praha 10 vyhlásila dotační program na obnovu památkově hodnotných objektů
 29. `10` planning — PONDĚLKY • Jane Jacobs a Nový urbanismus
@@ -63,24 +63,24 @@ Scanned `2026-12-06T06:05:28.372Z`, window 21 days.
 
 Wrote 0, released 0. Queue empty before and after. Validation and build green (179 posts).
 
-**Sources:** **archiweb.cz still HTTP 429 — ninth run in a row** (since at least 25 Nov). Rate-limiting of the scraper's request pattern, not markup; needs a human to look at the adapter. Stavba, ArchDaily and Dezeen fine for a second day. Every other source returned normally.
+**Sources:** **archiweb.cz still HTTP 429, tenth run in a row** (since at least 25 Nov). The scraper's requests are being rate-limited; the markup is not the problem. A human needs to look at the adapter, or at how often it fetches. Every other source returned normally.
 
-The digest is yesterday's with three additions, all follow-ups to `vyton-bridge-three-track-replacement` (published 5 Dec). Nothing else changed, so yesterday's skip reasons stand.
+The digest is the same as yesterday's except for one new item (iROZHLAS, TSK closures). Nothing new has been decided on the carried-over stories, so yesterday's skip reasons stand for all of them.
 
 Skipped:
-- Výtoň: army's case for a new bridge (Zdopravy 310274) — read in full. Colour from SŽ's 4 Dec announcement: Lt Col Martin Rehák (Army transport) on load capacity and backup bridges, freight carriers on kerosene to the airport, IPR's Ondřej Boháč on a Výtoň stop. Arguments, not a decision; nothing new decided since our article. Worth noting for a later piece: Zdopravy reports the army told an NPÚ working group earlier this year that a third track with adequate capacity was enough, which the reconstruction variants also offered.
-- Výtoň: interview with SŽ's Pavel Paidar (Zdopravy 310316) — read in full. An interview, nothing decided; he says the D4 load class follows from the line being an army corridor. Keep for context when the next stage (permit, NPÚ binding opinion, objection) arrives.
-- Výtoň: Prague Morning's write-up of the decision — already covered on 5 Dec.
-- Žižkov freight station competition conditions (Stavba) — already published 2 Dec.
-- Libeň, block at Elsnicovo náměstí (Stavba) — a private developer's competition result, single trade source, no public planning stage cleared.
-- Avia City, Letňany (Stavba) — progress note on remediation; nothing decided since.
-- Nová Českomoravská vestibule, Českomoravská platform glass, Čitelná Praha wayfinding, Prague Castle signage, Nová Waltrovka F10, Masarykovo nábřeží flat, Anna Jagellonská exhibition design, B2 Architecture exhibition (Dezeen) — write-ups of finished work, interiors and exhibitions; Ivo Oberstein — 2021 interview reprint.
-- CAMP opens Karlín premises (4 sources) — institution talking about itself; the move was covered 2 Oct.
-- Leo Express Prague–Munich pricing (two Zdopravy pieces) — operator business.
-- DPP supervisory board changes — people.
-- PID advent reinforcements, DPP Christmas fleet, PID Point, Praha 1 Christmas trees, CAMP advent calendar, "Město jako houba" — seasonal, events or magazine pieces.
-- Nádražní night closure for the Hřebík bridge (Praha 5) — temporary disruption.
-- Počernická tree removal (Praha 10) — works notice on a project already under way.
-- Praha 10 heritage grant call — annual borough subsidy call, no site.
-- Praha 5 school priorities and former staff reunion; Jane Jacobs lecture; cancelled solar lecture — not built-environment decisions, or events.
-- Alšovo nábřeží lime felled — routine maintenance.
+- North Prague congestion from overlapping closures; TSK's Hájek promises it will not happen again (iROZHLAS, 6 Dec). This is temporary disruption plus a promise, with no decision, rule or budget in the headline. The page is also behind a Cloudflare JS challenge (WebFetch 403, curl gets the challenge page), so it could not be read or sourced. Write it only if TSK adopts a formal coordination rule.
+- Florenc: platforms no longer assigned in advance (Zdopravy). This is the bus station operator changing its own process, which counts as operator business, not city policy.
+- Výtoň: the army's case for a new bridge (Zdopravy 310274), the Paidar interview (Zdopravy 310316) and Prague Morning's write-up. Arguments, an interview and a repeat of the decision already covered on 5 Dec.
+- Žižkov freight station competition conditions (Stavba): already published 2 Dec.
+- Libeň block at Elsnicovo náměstí (Stavba): a private developer's competition result from a single trade source. No public planning stage cleared.
+- Avia City, Letňany (Stavba): progress note; nothing decided since.
+- Nová Českomoravská vestibule, Českomoravská platform glass, Čitelná Praha wayfinding, Prague Castle signage, Nová Waltrovka F10, Masarykovo nábřeží flat, Anna Jagellonská exhibition: write-ups of finished work, interiors and exhibitions. Ivo Oberstein: a reprint of a 2021 interview.
+- CAMP opens Karlín premises (3 sources): an institution talking about itself. The move was covered 2 Oct.
+- Leo Express Prague–Munich pricing (two Zdopravy pieces): operator business.
+- DPP supervisory board changes: people.
+- PID advent reinforcements, DPP Christmas fleet, PID Point, Praha 1 Christmas trees, CAMP advent calendar, "Město jako houba": seasonal, events or magazine pieces.
+- Nádražní night closure for the Hřebík bridge (Praha 5): temporary disruption.
+- Počernická tree removal (Praha 10): works notice on a project already under way.
+- Praha 10 heritage grant call: annual borough subsidy call with no site.
+- Praha 5 school priorities and the former staff reunion; Jane Jacobs lecture; cancelled solar lecture: not built-environment decisions, or events.
+- Alšovo nábřeží lime felled: routine maintenance.
