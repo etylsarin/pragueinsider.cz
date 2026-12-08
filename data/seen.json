@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "entries": {
     "0048a9286f123fef": {
       "url": "https://www.praha5.cz/pozor-na-vyluku-v-nadrazni",
@@ -1590,6 +1590,13 @@
       "source": "archiweb.cz (ČTK)",
       "firstSeen": "2026-09-01",
       "usedInPost": "zapadni-mesto-school-approved"
+    },
+    "efca50cf11e0e109": {
+      "url": "https://zdopravy.cz/praha-zrusila-vyber-stavitele-terminalu-smichov-za-62-miliardy-kvuli-namitkam-probehne-vyhodnoceni-znovu-310501",
+      "title": "Praha zrušila výběr stavitele Terminálu Smíchov za 6,2 miliardy. Kvůli námitkám proběhne vyhodnocení znovu",
+      "source": "Zdopravy.cz",
+      "firstSeen": "2026-12-08",
+      "usedInPost": "smichov-terminal-builder-selection-cancelled"
     },
     "f032640e601e81cf": {
       "url": "https://zdopravy.cz/video-na-prazskem-letisti-se-zritila-stropni-konstrukce-305618",

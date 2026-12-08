@@ -519,6 +519,13 @@
       "district": "Praha 4 – Krč",
       "osm": "Nádraží Krč, Před nádražím, Krč, Praha 4, obvod Praha 4, Praha, 140 02, Česko"
     },
+    "nadrazi smichov": {
+      "name": "Nádraží Smíchov",
+      "lat": 50.0612,
+      "lng": 14.40909,
+      "district": "Praha 5",
+      "osm": "Smíchovské nádraží, Nádražní, Dívčí hrady, Praha 5, obvod Praha 5, Praha, 150 05, Česko"
+    },
     "nakladove nadrazi zizkov": {
       "name": "Nákladové nádraží Žižkov",
       "lat": 50.08451,
