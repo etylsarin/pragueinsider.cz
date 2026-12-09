@@ -1,27 +1,27 @@
-# Scan log — 2026-12-08
+# Scan log — 2026-12-09
 
-Scanned `2026-12-08T06:05:35.181Z`, window 21 days.
+Scanned `2026-12-09T06:05:25.974Z`, window 21 days.
 
 ## Sources
 
 - ✓ **praha.camp (CAMP)** — 3 new of 40 (0 off-topic, 0 covered, 37 outside window)
 - ✓ **IPR Praha** — 1 new of 24 (0 off-topic, 0 covered, 23 outside window)
 - ✓ **Dopravní podnik hl. m. Prahy** — 3 new of 10 (0 off-topic, 0 covered, 7 outside window)
-- ✓ **PID / ROPID** — 3 new of 10 (7 off-topic, 0 covered, 0 outside window)
+- ✓ **PID / ROPID** — 3 new of 10 (6 off-topic, 0 covered, 1 outside window)
 - ✓ **Klub Za starou Prahu** — 2 new of 10 (0 off-topic, 0 covered, 8 outside window)
 - ✗ **archiweb.cz** — HTTP 429
 - ✓ **Stavba** — 12 new of 20 (0 off-topic, 0 covered, 8 outside window)
 - ✓ **ArchDaily** — 1 new of 18 (0 off-topic, 0 covered, 17 outside window)
 - ✓ **Dezeen** — 0 new of 40 (0 off-topic, 0 covered, 40 outside window)
-- ✓ **Zdopravy.cz** — 7 new of 40 (33 off-topic, 0 covered, 0 outside window)
+- ✓ **Zdopravy.cz** — 7 new of 40 (32 off-topic, 1 covered, 0 outside window)
 - ✓ **ČT24 — Praha** — 0 new of 10 (10 off-topic, 0 covered, 0 outside window)
-- ✓ **iROZHLAS** — 0 new of 40 (40 off-topic, 0 covered, 0 outside window)
-- ✓ **Prague Morning** — 1 new of 10 (9 off-topic, 0 covered, 0 outside window)
-- ✓ **Expats.cz** — 0 new of 25 (25 off-topic, 0 covered, 0 outside window)
-- ✓ **Městské části** — 6 new of 34 (28 off-topic, 0 covered, 0 outside window)
+- ✓ **iROZHLAS** — 2 new of 40 (38 off-topic, 0 covered, 0 outside window)
+- ✓ **Prague Morning** — 3 new of 10 (7 off-topic, 0 covered, 0 outside window)
+- ✓ **Expats.cz** — 1 new of 25 (24 off-topic, 0 covered, 0 outside window)
+- ✓ **Městské části** — 6 new of 35 (29 off-topic, 0 covered, 0 outside window)
 - ✓ **Prague City Tourism** — 0 new of 10 (4 off-topic, 0 covered, 6 outside window)
 
-## Candidates — 39 in 37 clusters
+## Candidates — 44 in 42 clusters
 
 1. `39` architecture — Praha hledá architekty pro konverzi Nákladového nádraží Žižkov
 2. `37` development — Nová městská čtvrť na místě letňanské Avie
@@ -36,46 +36,54 @@ Scanned `2026-12-08T06:05:35.181Z`, window 21 days.
 11. `22` architecture — Čitelná Praha: nový navigační systém pro město
 12. `22` transport — Českomoravská pod povrchem, v hlavní roli sklo
 13. `21` transport — Zmodernizovaný podchod a vestibul stanice metra Florenc C je ode dneška v provozu v plném rozsahu
-14. `20` transport — Kvůli nové tramvajové trati na Jarov půjdou k zemi dva mosty. Místní se obávají odříznutí
-15. `20` architecture — Pražský hrad v novém grafickém řádu
-16. `19` transport — PID posílí pražskou MHD během adventních víkendů, častěji pojedou také autobusy na letiště
-17. `19` architecture — Renesanční Praha královny Anny Jagellonské
-18. `17` transport — Vánoční flotila DPP i letos rozzáří Prahu. Do pražských ulic vyjede v sobotu 28. listopadu
-19. `16` architecture — Wardrobe House / ŠÉPKA ARCHITEKTI
-20. `16` public-space — Rozsvěcení vánočních stromků v Praze 1
-21. `15` public-space — Kácení bříz na Kampě
-22. `15` transport — Provizoriu se snažíme vyhnout. Výměna konstrukce bude rychlá, říká šéf přípravy nového mostu na Výtoni
-23. `14` transport — Obrazem: Dvě miliardy a 4,5 roku práce. Vestibul metra na Florenci se po složité výměně stropu otevřel
-24. `14` development — Prague Plans New Cultural Center in Long-Abandoned Žižkov Building
-25. `14` transport — Změny ve vedení dozorčí rady DPP
-26. `13` transport — Potřebujeme ho na obranu území. Do boje za nový most na Výtoni se zapojila i armáda
-27. `13` transport — Pozor na uzavírku části Nádražní
-28. `13` development — Vedení Prahy 5 představilo ředitelům škol priority
-29. `13` transport — Mobilní informační centrum PID Point: Jízdní řády na prosinec
-30. `12` transport — Konec pevně přidělených nástupišť na Florenci. Cestující se nově musí řídit tabulemi
-31. `11` transport — Praha zrušila výběr stavitele Terminálu Smíchov za 6,2 miliardy. Kvůli námitkám proběhne vyhodnocení znovu
-32. `10` architecture — TZ: Praha 10 vyhlásila dotační program na obnovu památkově hodnotných objektů
-33. `10` planning — PONDĚLKY • Jane Jacobs a Nový urbanismus
-34. `9` development — Jak chutná, voní a svítí advent ve městě? Objevte ho s kalendářem CAMPu
-35. `9` development — Město jako houba: Kam zmizí déšť, když zaprší?
-36. `8` transport — Slibovali 219 korun za jízdenku Praha – Mnichov. Leo Express vysvětluje, proč je výrazně dražší
-37. `6` development — ZRUŠENÍ PŘEDNÁŠKY SOLÁRNÍ EXPERIMENTY
+14. `20` transport — Praha se dohodla s herními miliardáři. Prodají pozemek a stáhnou své námitky proti Radlické radiále
+15. `20` transport — Kvůli nové tramvajové trati na Jarov půjdou k zemi dva mosty. Místní se obávají odříznutí
+16. `20` architecture — Pražský hrad v novém grafickém řádu
+17. `19` transport — PID posílí pražskou MHD během adventních víkendů, častěji pojedou také autobusy na letiště
+18. `19` architecture — Renesanční Praha královny Anny Jagellonské
+19. `17` transport — December 16: Live Music Returns to Two Prague Metro Stations
+20. `17` transport — Vánoční flotila DPP i letos rozzáří Prahu. Do pražských ulic vyjede v sobotu 28. listopadu
+21. `16` architecture — Wardrobe House / ŠÉPKA ARCHITEKTI
+22. `16` public-space — Rozsvěcení vánočních stromků v Praze 1
+23. `15` transport — Konec 810, přesuny syslografů a návrat vlaků z Kladna do centra Prahy. Jak se změní jízdní řád v systému PID
+24. `15` public-space — Kácení bříz na Kampě
+25. `14` transport — Obrazem: Dvě miliardy a 4,5 roku práce. Vestibul metra na Florenci se po složité výměně stropu otevřel
+26. `14` development — Prague Plans New Cultural Center in Long-Abandoned Žižkov Building
+27. `14` transport — Změny ve vedení dozorčí rady DPP
+28. `13` transport — Prague's Florenc metro station fully reopens after nearly five years of renovations
+29. `13` transport — Pozor na uzavírku části Nádražní
+30. `13` development — Vedení Prahy 5 představilo ředitelům škol priority
+31. `13` transport — Mobilní informační centrum PID Point: Jízdní řády na prosinec
+32. `11` architecture — Kopie českobudějovické Černé věže součástí parku miniatur architektury v Mariánských Lázních
+33. `11` transport — Další zdražení ještě před startem. Leo Express chce za jízdenku z Prahy do Mnichova už přes 2 tisíce
+34. `10` architecture — TZ: Praha 10 vyhlásila dotační program na obnovu památkově hodnotných objektů
+35. `10` planning — PONDĚLKY • Jane Jacobs a Nový urbanismus
+36. `9` transport — RegioJet se přiblížil stavbě vlastního pražského depa. Začaly přípravné práce
+37. `9` transport — České dráhy přišly o jednu halu v libeňském depu. Statik do ní zakázal vstup
+38. `9` architecture — Escape to the Hills: Bella View Offers Cabin Retreats 45 Minutes from Prague
+39. `9` development — Jak chutná, voní a svítí advent ve městě? Objevte ho s kalendářem CAMPu
+40. `9` development — Město jako houba: Kam zmizí déšť, když zaprší?
+41. `6` transport — Změny na plzeňských železnicích. Linku Praha-Mnichov obslouží Leo Express, Plzeň-Domažlice Arriva
+42. `6` development — ZRUŠENÍ PŘEDNÁŠKY SOLÁRNÍ EXPERIMENTY
 
 
 ## Decisions
 
-Wrote 1, released 1 (the same story, featured as today's lead). Queue empty before and after. Validation and build green (180 posts).
+Wrote 1, released 1 (the same story, featured as today's lead). Queue empty before and after. Validation and build green (181 posts).
 
-**Sources:** **archiweb.cz still HTTP 429, eleventh run in a row** (since at least 25 Nov). Rate-limiting of the scraper's request pattern, not markup; a human needs to look at the adapter or its fetch frequency. Every other source returned normally.
+**Sources:** **archiweb.cz still HTTP 429, twelfth run in a row** (since at least 25 Nov). Rate-limiting of the scraper's request pattern, not markup; a human needs to look at the adapter or its fetch frequency. Every other source returned normally.
 
 Wrote:
-- `smichov-terminal-builder-selection-cancelled` (transport, Zdopravy 310501, read in full): the new council cancelled the 5 Oct award of the CZK 6.197bn Nádraží Smíchov terminal contract after two objections and will re-evaluate the bids; the separate BOZP contract was also cancelled by ÚOHS. A decision reversed on a project we covered on 7 Oct, and contested. Single source, attributed throughout; Scheinherr's blame on the former mayor is flagged in the text as one side's account. Note: Zdopravy now calls 5 Oct the outgoing council's *penultimate* meeting; our 7 Oct article called it the last before the election. Left out of today's article rather than resolved; a human may want to check the October piece.
+- `radlicka-radial-spm-land-deal` (transport, Zdopravy 310610, read in full): the council approved a deal with SPM nemovitosti (Pavlíček/Španěl) to buy the plot between Křížová and the Prague Semmering line above the radial's Zlíchov tunnel ramp; SPM withdraws all objections in the zoning procedure, gets buy-back rights and the city's support for building above the tunnel. A decision that removes an objection from a CZK 35bn scheme, and contested in its terms. Single source, attributed throughout; a web search found no second outlet. Price not reported, and the article says so. Pinned at Křížová (Zlíchov in OSM), district given as Smíchov as the source does.
 
 Skipped:
-- Florenc C vestibule and underpass fully reopened (DPP press release, Zdopravy 310545): a construction finish that would clear the bar, but it is transport and Smíchov was the stronger, contested transport story. Stays in the digest; may be written tomorrow.
-- Jarov tram line: two footbridges to be demolished, locals fear being cut off (Zdopravy 310428): transport, one-a-day limit; also the headline is about a pedestrian diversion "clear only until spring", so it needs reading for a decision before writing.
-- PID train timetable changes from 13 Dec: annual timetable change; transport limit regardless.
-- Žižkov former bathhouse on Husitská to become a House of Dance (Prague Morning): read in full. Thin: no body or decision named, no budget, no date; the project is "at the stage of preparing documentation". Wait for a Czech primary source (city or Praha 3) and a decision.
-- Wardrobe House, Ořechovka (ArchDaily): a private villa extension, finished work, not a city story.
-- Kampa: two dead birches felled (Praha 1): routine maintenance.
-- Carried over from yesterday with no new decision, same reasons as logged on 7 Dec: Florenc platforms no longer assigned (operator business); Výtoň army case and Paidar interview (arguments, interview); Žižkov freight station competition (published 2 Dec); Libeň block (private competition, single trade source); Avia City (progress note); Nová Českomoravská, Českomoravská glass, Čitelná Praha, Prague Castle signage, Nová Waltrovka F10, Masarykovo nábřeží flat, Anna Jagellonská exhibition (finished work, interiors, exhibitions); Oberstein (2021 reprint); CAMP Karlín (institution about itself); Leo Express (operator business); DPP supervisory board (people); PID advent, DPP Christmas fleet, PID Point, Praha 1 trees, CAMP advent calendar, "Město jako houba" (seasonal/events/magazine); Nádražní closure (temporary); Počernická trees (works notice); Praha 10 heritage grants (annual call, no site); Praha 5 school priorities, Jane Jacobs lecture, cancelled solar lecture (not built-environment decisions / events).
+- Florenc C vestibule and underpass fully reopened (DPP, Zdopravy 310545, now also Expats.cz): a construction finish that clears the bar, but transport, and the Radlická deal was the stronger, contested story. Third day passed over on the one-a-day limit; it is the obvious transport pick tomorrow if nothing stronger arrives.
+- RegioJet depot in Dolní Měcholupy, preparatory works begun (Zdopravy 310756): a private operator's facility at a preparatory stage; transport limit regardless. Revisit if construction proper starts.
+- ČD lose a hall in the Libeň depot, structural engineer bars entry (Zdopravy 310693): an incident/closure, not a decision.
+- PID timetable changes ("Konec 810…", Zdopravy; PID train changes from 13 Dec): annual timetable change.
+- Leo Express Prague–Munich fares; Plzeň railway operators: operator business / not Prague.
+- Černá věž copy in Mariánské Lázně miniature park: not Prague.
+- Metro live music from 16 Dec (Prague Morning); Bella View cabins (Prague Morning): events / promotion, not Prague built environment.
+- Jarov tram line footbridges (Zdopravy 310428): transport limit; still needs reading for a decision rather than a diversion.
+- Žižkov bathhouse to become a House of Dance (Prague Morning): still single thin source with no decision, budget or date; waiting for a Czech primary source.
+- Carried over with no new decision, same reasons as logged on 7–8 Dec: Žižkov freight station competition (published 2 Dec); Libeň block (private competition, single trade source); Avia City (progress note); Nová Českomoravská, Českomoravská glass, Čitelná Praha, Prague Castle signage, Nová Waltrovka F10, Masarykovo nábřeží flat, Wardrobe House, Anna Jagellonská exhibition (finished private work, interiors, exhibitions); Oberstein (2021 reprint); CAMP Karlín (institution about itself); DPP supervisory board (people); PID advent, DPP Christmas fleet, PID Point, Praha 1 trees, CAMP advent calendar, "Město jako houba" (seasonal/events/magazine); Nádražní closure (temporary); Počernická trees (works notice); Kampa birches (maintenance); Praha 10 heritage grants (annual call, no site); Praha 5 school priorities, Jane Jacobs lecture, cancelled solar lecture (not built-environment decisions / events).

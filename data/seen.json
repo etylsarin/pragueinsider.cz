@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "entries": {
     "0048a9286f123fef": {
       "url": "https://www.praha5.cz/pozor-na-vyluku-v-nadrazni",
@@ -904,6 +904,13 @@
       "source": "Zdopravy.cz",
       "firstSeen": "2026-09-15",
       "usedInPost": "d0-pocernicky-rybnik-bridge-contract"
+    },
+    "7e7744787822c6fd": {
+      "url": "https://zdopravy.cz/praha-se-dohodla-s-hernimi-miliardari-prodaji-pozemek-a-stahnou-sve-namitky-proti-radlicke-radiale-310610",
+      "title": "Praha se dohodla s herními miliardáři. Prodají pozemek a stáhnou své námitky proti Radlické radiále",
+      "source": "Zdopravy.cz",
+      "firstSeen": "2026-12-09",
+      "usedInPost": "radlicka-radial-spm-land-deal"
     },
     "7f65aa3ef3952178": {
       "url": "https://www.expats.cz/czech-news/article/can-you-make-the-next-metro-prague-rolls-out-smarter-countdown-screens",

@@ -323,6 +323,13 @@
       "district": "Praha 8 – Kobylisy",
       "osm": "Koupaliště Ládví, Kobylisy, Praha 8, obvod Praha 8, Praha, Česko"
     },
+    "krizova": {
+      "name": "Křížová",
+      "lat": 50.05295,
+      "lng": 14.40611,
+      "district": "Praha 5",
+      "osm": "Křížová, Zlíchov, Praha 5, obvod Praha 5, Praha, 150 05, Česko"
+    },
     "kubelikova": {
       "name": "Kubelíkova",
       "lat": 50.08176,
