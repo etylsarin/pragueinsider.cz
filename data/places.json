@@ -190,6 +190,13 @@
       "district": "Praha 3 – Žižkov",
       "osm": "Flora, Vinohradská, Žižkov, obvod Praha 3, Praha, 100 83, Česko"
     },
+    "florenc": {
+      "name": "Florenc",
+      "lat": 50.09097,
+      "lng": 14.43876,
+      "district": "Praha 8 – Karlín",
+      "osm": "Florenc, Karlín, Praha 8, obvod Praha 8, Praha, 116 47, Česko"
+    },
     "folimanka": {
       "name": "Folimanka",
       "lat": 50.06792,

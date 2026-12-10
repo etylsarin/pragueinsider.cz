@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "entries": {
     "0048a9286f123fef": {
       "url": "https://www.praha5.cz/pozor-na-vyluku-v-nadrazni",
@@ -309,6 +309,13 @@
       "source": "archiweb.cz (ČTK)",
       "firstSeen": "2026-09-03",
       "usedInPost": "uia-world-congress-prague-2032"
+    },
+    "2975a4e44b0336b7": {
+      "url": "https://zdopravy.cz/obrazem-dve-miliardy-a-4-5-roku-prace-vestibul-metra-na-florenci-se-po-slozite-vymene-stropu-otevrel-310545",
+      "title": "Obrazem: Dvě miliardy a 4,5 roku práce. Vestibul metra na Florenci se po složité výměně stropu otevřel",
+      "source": "Zdopravy.cz",
+      "firstSeen": "2026-12-10",
+      "usedInPost": "florenc-c-vestibule-fully-reopens"
     },
     "29c81c725599e9ff": {
       "url": "https://pid.cz/zmena/obratiste-spojovaci-docasne-preruseni-provozu-tramvaji-42225-3",
@@ -1177,6 +1184,13 @@
       "source": "archiweb.cz (ČTK)",
       "firstSeen": "2026-09-18",
       "usedInPost": "nova-budejarna-competition-finalists"
+    },
+    "a0262e54fc51771b": {
+      "url": "https://www.dpp.cz/spolecnost/pro-media/tiskove-zpravy/detail/278_3524-zmodernizovany-podchod-a-vestibul-stanice-metra-florenc-c-je-ode-dneska-v-provozu-v-plnem-rozsahu",
+      "title": "Zmodernizovaný podchod a vestibul stanice metra Florenc C je ode dneška v provozu v plném rozsahu",
+      "source": "Dopravní podnik hl. m. Prahy (DPP)",
+      "firstSeen": "2026-12-10",
+      "usedInPost": "florenc-c-vestibule-fully-reopens"
     },
     "a216e546c510c571": {
       "url": "https://zdopravy.cz/obchvat-dolnich-chaber-jde-zatim-k-ledu-praha-stahla-svou-zadost-o-provereni-chce-zapojit-rsd-300036",
