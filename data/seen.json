@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-11",
+  "updated": "2026-12-16",
   "entries": {
     "0048a9286f123fef": {
       "url": "https://www.praha5.cz/pozor-na-vyluku-v-nadrazni",
@@ -428,6 +428,13 @@
       "source": "archiweb.cz (ČTK)",
       "firstSeen": "2026-09-02",
       "usedInPost": "praha-6-kocince-libocka-schools-open"
+    },
+    "36fd353d59a7f6e3": {
+      "url": "https://www.stavbaweb.cz/zpravy/masarykovo-nadrazi-ma-nove-nastupiste-vystavba-platformy-pokracuje",
+      "title": "Masarykovo nádraží má nové nástupiště, výstavba platformy pokračuje",
+      "source": "Stavba (stavbaweb.cz)",
+      "firstSeen": "2026-12-16",
+      "usedInPost": "masaryk-station-new-platform-completion-2028"
     },
     "37d06f705647bc3c": {
       "url": "https://zdopravy.cz/nova-spojka-ulevi-doprave-na-jihozapade-prahy-vznikla-z-cesty-pro-stavbare-okruhu-299460",
@@ -1437,6 +1444,13 @@
       "firstSeen": "2026-10-27",
       "usedInPost": "dpp-tenders-140-battery-trolleybuses"
     },
+    "c64c0fddc4f90635": {
+      "url": "https://www.praha5.cz/vystavba-zs-na-smichove-ma-podle-magistratu-zacit-pristi-rok",
+      "title": "Výstavba ZŠ na Smíchově má podle magistrátu začít příští rok",
+      "source": "Městská část Praha 5",
+      "firstSeen": "2026-12-16",
+      "usedInPost": "smichov-city-school-construction-tender"
+    },
     "c6f9e6043fd78e0d": {
       "url": "https://praha.camp/magazin/detail/kompromis-neni-prohra-rika-reditelka-sekce-koordinace-kristyna-lhotska",
       "title": "Kompromis není prohra, říká ředitelka Sekce koordinace Kristýna Lhotská",
@@ -1463,7 +1477,7 @@
       "title": "Investor dá na rozvoj Smíchova téměř 120 milionů",
       "source": "Městská část Praha 5",
       "firstSeen": "2026-09-16",
-      "usedInPost": "smichov-city-school-donation"
+      "usedInPost": "smichov-city-school-donation,smichov-city-school-construction-tender"
     },
     "cd26906862d0c8b4": {
       "url": "https://zdopravy.cz/konkurence-v-autobusech-mezi-letistem-a-centrem-prahy-houstne-na-trasu-vstupuje-dalsi-dopravce-306504",
@@ -1513,6 +1527,13 @@
       "source": "Pražská integrovaná doprava (PID)",
       "firstSeen": "2026-08-27",
       "usedInPost": "olsanska-habrova-tram-closure"
+    },
+    "d95fe21936637078": {
+      "url": "https://praguemorning.cz/masaryk-railway-station-new-platform-kladno-trains",
+      "title": "New Platform Opens at Prague’s Masaryk Railway Station for Kladno Trains",
+      "source": "Prague Morning",
+      "firstSeen": "2026-12-16",
+      "usedInPost": "masaryk-station-new-platform-completion-2028"
     },
     "d97186df9199d660": {
       "url": "https://zdopravy.cz/na-smichov-se-ma-v-prosinci-vratit-zeleznicni-most-hrebik-uz-bez-koleji-307853",
