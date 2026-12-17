@@ -169,6 +169,13 @@
       "district": "Praha 5",
       "osm": "Dvorecký most, Nádražní, Zlíchov, Praha 5, obvod Praha 5, Praha, 150 05, Česko"
     },
+    "elsnicovo namesti": {
+      "name": "Elsnicovo náměstí",
+      "lat": 50.10675,
+      "lng": 14.47166,
+      "district": "Praha 8 – Palmovka",
+      "osm": "Elsnicovo náměstí, Palmovka, Praha 8, obvod Praha 8, Praha, 180 48, Česko"
+    },
     "fakultni nemocnice motol": {
       "name": "Fakultní nemocnice Motol",
       "lat": 50.07269,

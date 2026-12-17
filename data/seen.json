@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "entries": {
     "0048a9286f123fef": {
       "url": "https://www.praha5.cz/pozor-na-vyluku-v-nadrazni",
@@ -933,6 +933,13 @@
       "firstSeen": "2026-09-14",
       "usedInPost": "metro-countdown-panels-redesign"
     },
+    "7f72fe1b6f9bc90f": {
+      "url": "https://www.stavbaweb.cz/zpravy/liben-mezi-ulici-a-dvorem",
+      "title": "Libeň mezi ulicí a dvorem",
+      "source": "Stavba",
+      "firstSeen": "2026-12-17",
+      "usedInPost": "liben-elsnicovo-block-competition-afz-lasovsky"
+    },
     "81e851afaaece9b5": {
       "url": "https://www.dpp.cz/spolecnost/pro-media/tiskove-zpravy/detail/278_3486-dpp-si-do-sveho-majetku-prevzal-dalsich-patnact-trolejbusu-bozankaya-sng-12t",
       "title": "DPP si do svého majetku převzal dalších patnáct trolejbusů Bozankaya SNG 12T",
@@ -1583,6 +1590,13 @@
       "source": "Zdopravy.cz",
       "firstSeen": "2026-09-04",
       "usedInPost": "metro-d-centre-extension-study-awarded"
+    },
+    "e5323bd0c676eb88": {
+      "url": "https://pid.cz/litacka-nove-odemkne-i-elektrokola-praha-podpori-dostupnost-sdilenych-kol-mimo-centrum",
+      "title": "Lítačka nově odemkne i elektrokola. Praha podpoří dostupnost sdílených kol mimo centrum",
+      "source": "Pražská integrovaná doprava (PID)",
+      "firstSeen": "2026-12-17",
+      "usedInPost": "litacka-shared-bikes-lime-ebikes"
     },
     "e565dc5000c45e8c": {
       "url": "https://praha10.cz/praha-10-a-spolecenstvi-vlastniku-se-dohodly-na-spolupraci-pri-promene-okoli-byvale-radnice",
