@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "entries": {
     "0048a9286f123fef": {
       "url": "https://www.praha5.cz/pozor-na-vyluku-v-nadrazni",
@@ -1660,6 +1660,13 @@
       "source": "Zdopravy.cz",
       "firstSeen": "2026-11-06",
       "usedInPost": "airport-terminal-1-ceiling-falls-twice"
+    },
+    "f14e29a8ba03025c": {
+      "url": "https://zdopravy.cz/drazni-promenada-filharmonie-i-novy-hlavak-praha-si-se-sz-vymenila-pozemky-pro-chystane-velke-projekty-312362",
+      "title": "Drážní promenáda, filharmonie i Nový Hlavák. Praha si se SŽ vyměnila pozemky pro chystané velké projekty",
+      "source": "Zdopravy.cz",
+      "firstSeen": "2026-12-18",
+      "usedInPost": "drazni-promenade-railway-land-signed"
     },
     "f20b183cbf6006c3": {
       "url": "https://www.praha7.cz/skoly-rekonstrukce-26",

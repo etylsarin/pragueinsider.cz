@@ -148,6 +148,13 @@
       "district": "Praha 8",
       "osm": "Draháňské údolí, Praha 8, obvod Praha 8, Brnky, Zdiby, okres Praha-východ, Středočeský kraj, 250 66, Česko"
     },
+    "drazni promenada": {
+      "name": "Drážní promenáda",
+      "lat": 50.06732,
+      "lng": 14.48392,
+      "district": "Praha 10 – Strašnice",
+      "osm": "Drážní promenáda, Strašnice, Praha 10, obvod Praha 10, Praha, 100 00, Česko"
+    },
     "dubec": {
       "name": "Dubeč",
       "lat": 50.05887,
