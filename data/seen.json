@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "entries": {
     "0048a9286f123fef": {
       "url": "https://www.praha5.cz/pozor-na-vyluku-v-nadrazni",
@@ -1283,12 +1283,26 @@
       "firstSeen": "2026-09-16",
       "usedInPost": "kampa-park-uohs-clears-contract"
     },
+    "b141d66344cf7ca3": {
+      "url": "https://zdopravy.cz/dalsi-krok-k-novemu-mostu-na-vytoni-ty-skutecne-dulezite-vsak-stale-chybi-a-moc-se-o-nich-nemluvi-313026",
+      "title": "Další krok k novému mostu na Výtoni. Skutečně důležitý posun však stále chybí a moc se o něm nemluví",
+      "source": "Zdopravy.cz",
+      "firstSeen": "2026-12-23",
+      "usedInPost": "vyton-bridge-ministry-commission-approval"
+    },
     "b2f5c106a764f5c6": {
       "url": "https://www.dpp.cz/spolecnost/pro-media/tiskove-zpravy/detail/278_3331-dpp-vysoutezil-zhotovitele-nove-tramvajove-trate-olsanska-habrova-vystavba-zacne-ve-tretim-ctvrtleti",
       "title": "DPP vysoutěžil zhotovitele nové tramvajové tratě Olšanská–Habrová, výstavba začne ve třetím čtvrtletí",
       "source": "Dopravní podnik hl. m. Prahy (DPP)",
       "firstSeen": "2026-08-27",
       "usedInPost": "olsanska-habrova-tram-closure"
+    },
+    "b3ab0455c857da97": {
+      "url": "https://www.stavbaweb.cz/zpravy/novy-most-na-vytoni-meni-svou-podobu",
+      "title": "Nový most na Výtoni mění svou podobu",
+      "source": "Stavba (stavbaweb.cz)",
+      "firstSeen": "2026-12-23",
+      "usedInPost": "vyton-bridge-ministry-commission-approval"
     },
     "b4eedbf9165f3d83": {
       "url": "https://zdopravy.cz/v-libusi-zacala-na-delsi-dobu-posledni-stavba-nove-tramvajove-trate-sef-dpp-popsal-jake-by-mely-nasledovat-302466",
