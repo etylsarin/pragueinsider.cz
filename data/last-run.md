@@ -54,10 +54,6 @@ Scanned `2026-12-25T06:05:00.943Z`, window 21 days.
 
 ## Decisions
 
-_(the desk fills this in)_
-
-## Decisions
-
 **Wrote:** nothing. It is Christmas Day and no source filed anything new. The 27 clusters are exactly the ones in the 24 Dec digest, and none has moved since: no follow-up decision, no second outlet.
 
 **Released:** nothing. The queue was empty before release and is still empty.
