@@ -1,6 +1,6 @@
-# Scan log — 2026-12-24
+# Scan log — 2026-12-25
 
-Scanned `2026-12-24T06:05:03.641Z`, window 21 days.
+Scanned `2026-12-25T06:05:00.943Z`, window 21 days.
 
 ## Sources
 
@@ -54,14 +54,17 @@ Scanned `2026-12-24T06:05:03.641Z`, window 21 days.
 
 ## Decisions
 
-**Wrote:** nothing. No candidate cleared the bar today.
+_(the desk fills this in)_
 
-**Released:** nothing. The queue was empty: 0 before release, 0 after.
+## Decisions
 
-**Skipped, new today:**
-- *Praha 5 navrhuje dvě změny Metropolitního plánu* (Praha 5 newsletter, 23 Dec). The council approved two requests (*podněty*) to change the Metropolitan Plan at Nový Barrandov. One adds a school sports ground with an athletics oval beside the ring park. The other adds a central height landmark of at most 17 storeys. This is a district *asking* the city, not a decision: the plan only changes if the city adopts the requests. The source is single, the developer goes unnamed, and there is no figure for the size of the scheme beyond the storey cap. Write it when the city acts on the requests or the planning contract with the investor is signed. A second outlet picking it up would also be enough. It stays in the digest.
-- *Částečné zpřístupnění parkových cest na Ortenově náměstí* (Praha 7): most of the new park paths in the southern part reopened while works continue. The path by the new water feature stays closed. This is a progress note. Write it when the renovation is finished.
+**Wrote:** nothing. It is Christmas Day and no source filed anything new. The 27 clusters are exactly the ones in the 24 Dec digest, and none has moved since: no follow-up decision, no second outlet.
 
-**Skipped, carried over (reasons unchanged, see the 19–23 Dec logs):** the Castle guardhouse prototype (a trial; wait for the contractor), the Praha 7 and Praha 5 budgets (plans, not construction starts), ČD departure confirmation at the main station (operator procedure), the airport's 18 million passengers (a statistic), the PID changes from January (timetables, mostly outside Prague), line 5 in Holešovice (temporary route), Černý Most signs, PID train timetables, Betlémské světlo, ARCHIP RIBA accreditation, Rodinný život, Wardrobe House, the Čermák exhibition, advent singing, the DPP supervisory board and collective agreement, Lítačka validity, Tarif PID 2027, PID Point, the advent safety appeal, the Christmas markets essay, Šest banánů, Město mezi stránkami, the CAMP bookshop closure.
+**Released:** nothing. The queue was empty before release and is still empty.
 
-**Sources:** archiweb.cz returned HTTP 429 again, for at least the fourteenth consecutive run. It needs a human to look at the adapter or its request rate. Every other source returned normally. `npm ci` hit proxy refusals for unpkg.com and raw.githubusercontent.com but completed. Validation and the build passed (build exit 0).
+**Skipped, all carried over (reasons unchanged, see the 19–24 Dec logs):**
+- *Praha 5 navrhuje dvě změny Metropolitního plánu*: a district asking the city for a change, which is not a decision. Write it if the city adopts the requests or a second outlet picks it up.
+- *Částečné zpřístupnění parkových cest na Ortenově náměstí*: a progress note. Write it when the renovation is finished.
+- The Castle guardhouse prototype: a trial. The Praha 5 and Praha 7 budgets: plans, not construction starts. ČD departure confirmation at the main station: operator procedure. The airport's 18 million passengers: a statistic. PID permanent changes from January: timetables, mostly outside Prague. Line 5 in Holešovice: temporary routing. Černý Most signs and PID train timetables: minor. Betlémské světlo and advent singing: seasonal. ARCHIP RIBA accreditation: an institution talking about itself. Rodinný život, Wardrobe House and the Čermák exhibition: a private house and exhibitions. The DPP supervisory board and collective agreement: people and operator business. Lítačka validity and Tarif PID 2027: minor tariff detail. PID Point and the advent safety appeal: notices and campaigns. The Christmas markets essay and Město mezi stránkami: commentary. Šest banánů: fleet disposal abroad. The CAMP bookshop closure: opening hours.
+
+**Sources:** archiweb.cz returned HTTP 429 again, at least the fifteenth run in a row. It needs a human to look at the adapter or its request rate. Every other source returned normally. `npm ci` hit proxy refusals for unpkg.com and raw.githubusercontent.com but still completed. Validation and the build passed (build exit 0).
