@@ -1,6 +1,8 @@
-const { t } = require('../i18n/ui')
-
 const DATE_LOCALE = { cs: 'cs-CZ', en: 'en-GB' }
+
+/** Counts need plural forms ("před 1 týdnem", "před 2 týdny"), so the wording is Intl's, not ours. */
+const relative = (locale, count, unit, numeric) =>
+  new Intl.RelativeTimeFormat(DATE_LOCALE[locale] || 'cs-CZ', { numeric }).format(-count, unit)
 
 /** "24. října 2024" / "24 October 2024" */
 const formatDate = (isoDate, locale) => {
@@ -40,10 +42,9 @@ const formatRelative = (isoDate, locale, now = new Date()) => {
   const date = new Date(isoDate)
   if (Number.isNaN(date.getTime())) return ''
   const days = Math.floor((now - date) / 86400000)
-  if (days <= 0) return t(locale, 'time.today')
-  if (days === 1) return t(locale, 'time.yesterday')
-  if (days < 7) return t(locale, 'time.daysAgo', { n: days })
-  if (days < 30) return t(locale, 'time.weeksAgo', { n: Math.floor(days / 7) })
+  if (days < 7) return relative(locale, Math.max(0, days), 'day', 'auto')
+  // "last week" would be wrong for a story from thirteen days ago; "1 week ago" is not.
+  if (days < 30) return relative(locale, Math.floor(days / 7), 'week', 'always')
   return formatDateShort(isoDate, locale)
 }
 

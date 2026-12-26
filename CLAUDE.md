@@ -66,7 +66,10 @@ correctness bug, not a style choice.
 - **Taxonomy** — `src/config/categories.js`. Five desks, keys never translated.
 - **Design tokens** — `tailwind.config.js`, ported verbatim from `design/DESIGN.md`. Change the
   design system first. Shape language is sharp (0px radius) everywhere.
-- **UI strings** — `src/i18n/ui.js`. Article bodies are the only translated prose outside it.
+- **UI strings** — `src/i18n/ui.js`. Article bodies are the only translated prose outside it. The
+  gate refuses a key that one language lacks and a key the code uses but the file does not have.
+  Text with a count in it goes through `Intl` (`src/lib/format.js`): Czech has too many plural forms
+  for a template.
 - **Cover photographs** — `scripts/attach-photo.mjs` and `.claude/skills/photo-desk/`. Capture is
   one tap on an iOS Shortcut that writes a jpg and a json sidecar into `iCloud Drive/PragueInsider/`
   (`docs/photo-shortcut.md`); `npm run photos` drains that into `photos/inbox/`, which is

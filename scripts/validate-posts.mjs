@@ -7,7 +7,7 @@
  * and it is the one made on the Editorial Standards page.
  *
  * Usage:
- *   node scripts/validate-posts.mjs                 validate content/posts and content/pages
+ *   node scripts/validate-posts.mjs                 validate content/posts, content/pages and the UI text
  *   node scripts/validate-posts.mjs --check-links   also HEAD every source URL (slow, networked)
  *   node scripts/validate-posts.mjs --quiet         only print problems
  */
@@ -25,6 +25,7 @@ const { CATEGORY_KEYS } = require(path.join(ROOT, 'src/config/categories.js'))
 const { STATIC_PAGES } = require(path.join(ROOT, 'src/config/pages.js'))
 const { reservedSlugs } = require(path.join(ROOT, 'src/lib/paths.js'))
 const { LOCALES } = require(path.join(ROOT, 'src/config/site.js'))
+const { STRINGS } = require(path.join(ROOT, 'src/i18n/ui.js'))
 
 const RESERVED = reservedSlugs()
 
@@ -669,6 +670,41 @@ async function validatePages() {
   return dirs.length
 }
 
+/**
+ * The UI text in src/i18n/ui.js. A key missing from one language would show the Czech text on the
+ * English site, and a key missing from both would show the key itself. Neither fails a build.
+ */
+async function validateStrings() {
+  const file = 'src/i18n/ui.js'
+  const keys = new Set(LOCALES.flatMap((locale) => Object.keys(STRINGS[locale])))
+  for (const key of keys) {
+    for (const locale of LOCALES) {
+      if (!isNonEmptyString(STRINGS[locale][key])) fail(file, `'${key}' has no ${locale} text`)
+    }
+  }
+
+  const src = path.join(ROOT, 'src')
+  const sources = (await fs.readdir(src, { recursive: true })).filter(
+    (name) => /\.jsx?$/.test(name) && path.join('src', name) !== path.normalize(file)
+  )
+  const code = await Promise.all(sources.map((name) => fs.readFile(path.join(src, name), 'utf8')))
+  // What t() is given, and every other quoted 'section.name' of a section the UI text has: some keys
+  // reach t() through a variable. Backticks are left out, because comments use them for code.
+  const sections = new Set([...keys].map((key) => key.split('.')[0]))
+  const used = new Set()
+  code.forEach((text, i) => {
+    const given = [...text.matchAll(/\bt\([^,()]+,\s*(['"])(.+?)\1/g)].map((match) => match[2])
+    const quoted = [...text.matchAll(/(['"])((\w+)\.\w+)\1/g)].filter((match) => sections.has(match[3])).map((match) => match[2])
+    for (const key of new Set([...given, ...quoted])) {
+      used.add(key)
+      if (!keys.has(key)) fail(`src/${sources[i]}`, `'${key}' is not in ${file}`)
+    }
+  })
+  for (const key of keys) if (!used.has(key)) warn(file, `'${key}' is not used anywhere`)
+
+  return keys.size
+}
+
 /** Optional network pass — off by default so the gate stays fast and offline-safe. */
 async function checkLinks() {
   const postsDir = path.join(ROOT, 'content/posts')
@@ -724,12 +760,13 @@ async function main() {
   const posts = await validatePosts()
   const queueCount = await validateQueue(posts.slugs)
   const pageCount = await validatePages()
+  const stringCount = await validateStrings()
   let linkCount = 0
   if (args.includes('--check-links')) linkCount = await checkLinks()
 
   if (!quiet) {
     console.log(
-      `Checked ${posts.dirs} post(s) / ${posts.files} file(s), ${queueCount} queued, ${pageCount} standing page(s)` +
+      `Checked ${posts.dirs} post(s) / ${posts.files} file(s), ${queueCount} queued, ${pageCount} standing page(s), ${stringCount} UI string(s)` +
         (linkCount ? `, ${linkCount} source link(s)` : '')
     )
   }
