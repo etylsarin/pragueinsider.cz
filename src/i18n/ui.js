@@ -10,7 +10,6 @@ const STRINGS = {
     'nav.menu': 'Menu',
     'nav.close': 'Zavřít',
     'nav.skip': 'Přejít k obsahu',
-    'lang.switch': 'English',
     'lang.switchAria': 'Switch to English',
     'home.lead': 'Hlavní téma',
     'home.latest': 'Nejnovější',
@@ -24,13 +23,8 @@ const STRINGS = {
     'article.visualisation': 'Vizualizace',
     'article.diagram': 'Schéma',
     'article.figureCredit': 'Grafika',
-    'article.notAPhoto': 'Vizualizace projektu, ne fotografie místa.',
     'article.share': 'Sdílet',
-    'article.readMore': 'Číst dál',
-    'article.tags': 'Témata',
-    'article.published': 'Publikováno',
     'article.updated': 'Aktualizováno',
-    'article.notAvailable': 'Tento článek zatím není v češtině k dispozici.',
     'ai.disclosure':
       'Text připravil redakční systém Prague Insider s využitím AI na základě uvedených zdrojů a prošel automatickou kontrolou. Fakta ověřujte v primárních zdrojích.',
     'ai.learnMore': 'Jak pracujeme',
@@ -50,10 +44,6 @@ const STRINGS = {
     'notFound.title': 'Stránka nenalezena',
     'notFound.body': 'Tato adresa neexistuje. Zkuste hlavní stranu.',
     'notFound.home': 'Na hlavní stranu',
-    'time.today': 'dnes',
-    'time.yesterday': 'včera',
-    'time.daysAgo': 'před {n} dny',
-    'time.weeksAgo': 'před {n} týdny',
   },
   en: {
     'nav.search': 'Search',
@@ -62,7 +52,6 @@ const STRINGS = {
     'nav.menu': 'Menu',
     'nav.close': 'Close',
     'nav.skip': 'Skip to content',
-    'lang.switch': 'Čeština',
     'lang.switchAria': 'Přepnout do češtiny',
     'home.lead': 'Lead story',
     'home.latest': 'Latest',
@@ -76,13 +65,8 @@ const STRINGS = {
     'article.visualisation': 'Visualisation',
     'article.diagram': 'Diagram',
     'article.figureCredit': 'Graphic',
-    'article.notAPhoto': 'A visualisation of the project, not a photograph of the place.',
     'article.share': 'Share',
-    'article.readMore': 'Read more',
-    'article.tags': 'Topics',
-    'article.published': 'Published',
     'article.updated': 'Updated',
-    'article.notAvailable': 'This article is not available in English yet.',
     'ai.disclosure':
       'Written by the Prague Insider editorial system with AI assistance, from the sources listed, and checked automatically before publication. Verify facts against the primary sources.',
     'ai.learnMore': 'How we work',
@@ -102,23 +86,13 @@ const STRINGS = {
     'notFound.title': 'Page not found',
     'notFound.body': 'That address does not exist. Try the front page.',
     'notFound.home': 'Back to the front page',
-    'time.today': 'today',
-    'time.yesterday': 'yesterday',
-    'time.daysAgo': '{n} days ago',
-    'time.weeksAgo': '{n} weeks ago',
   },
 }
 
-/** t('en', 'time.daysAgo', {n: 3}) → "3 days ago". Missing keys fall back to the key itself. */
-const t = (locale, key, vars) => {
-  const table = STRINGS[locale] || STRINGS.cs
-  let value = table[key] ?? STRINGS.cs[key] ?? key
-  if (vars) {
-    for (const [name, replacement] of Object.entries(vars)) {
-      value = value.replace(`{${name}}`, String(replacement))
-    }
-  }
-  return value
-}
+/**
+ * t('en', 'nav.map') → "Maps". Missing keys fall back to the key itself, and the gate refuses them.
+ * No string takes a number: Czech needs a plural form for each count, so use Intl (src/lib/format.js).
+ */
+const t = (locale, key) => (STRINGS[locale] || STRINGS.cs)[key] ?? STRINGS.cs[key] ?? key
 
 module.exports = { STRINGS, t }
