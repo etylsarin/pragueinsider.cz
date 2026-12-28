@@ -1,63 +1,69 @@
-# Scan log — 2026-12-27
+# Scan log — 2026-12-28
 
-Scanned `2026-12-27T06:05:04.554Z`, window 21 days.
+Scanned `2026-12-28T06:05:01.302Z`, window 21 days.
 
 ## Sources
 
 - ✓ **praha.camp (CAMP)** — 2 new of 40 (0 off-topic, 0 covered, 38 outside window)
 - ✓ **IPR Praha** — 0 new of 24 (0 off-topic, 0 covered, 24 outside window)
-- ✓ **Dopravní podnik hl. m. Prahy** — 4 new of 10 (0 off-topic, 1 covered, 5 outside window)
-- ✓ **PID / ROPID** — 7 new of 10 (2 off-topic, 1 covered, 0 outside window)
+- ✓ **Dopravní podnik hl. m. Prahy** — 4 new of 10 (0 off-topic, 0 covered, 6 outside window)
+- ✓ **PID / ROPID** — 6 new of 10 (2 off-topic, 1 covered, 1 outside window)
 - ✓ **Klub Za starou Prahu** — 1 new of 10 (0 off-topic, 0 covered, 9 outside window)
 - ✗ **archiweb.cz** — HTTP 429
 - ✓ **Stavba** — 3 new of 20 (0 off-topic, 2 covered, 15 outside window)
-- ✓ **ArchDaily** — 1 new of 18 (0 off-topic, 0 covered, 17 outside window)
+- ✓ **ArchDaily** — 0 new of 18 (0 off-topic, 0 covered, 18 outside window)
 - ✓ **Dezeen** — 0 new of 40 (0 off-topic, 0 covered, 40 outside window)
-- ✓ **Zdopravy.cz** — 1 new of 40 (38 off-topic, 1 covered, 0 outside window)
+- ✓ **Zdopravy.cz** — 2 new of 40 (38 off-topic, 0 covered, 0 outside window)
 - ✓ **ČT24 — Praha** — 0 new of 10 (10 off-topic, 0 covered, 0 outside window)
 - ✓ **iROZHLAS** — 0 new of 40 (40 off-topic, 0 covered, 0 outside window)
-- ✓ **Prague Morning** — 0 new of 10 (10 off-topic, 0 covered, 0 outside window)
+- ✓ **Prague Morning** — 1 new of 10 (9 off-topic, 0 covered, 0 outside window)
 - ✓ **Expats.cz** — 0 new of 25 (25 off-topic, 0 covered, 0 outside window)
-- ✓ **Městské části** — 6 new of 26 (20 off-topic, 0 covered, 0 outside window)
+- ✓ **Městské části** — 6 new of 25 (19 off-topic, 0 covered, 0 outside window)
 - ✓ **Prague City Tourism** — 0 new of 10 (1 off-topic, 0 covered, 9 outside window)
 
-## Candidates — 25 in 24 clusters
+## Candidates — 25 in 25 clusters
 
 1. `31` transport — Tramvajová linka 5 pokračuje v Holešovicích
-2. `24` transport — Černý Most je opět o něco čitelnější
-3. `22` transport — Změny jízdních řádů vlaků PID od 13. 12. 2026
+2. `25` transport — Prague to Invest CZK 1.7 Billion in Tram Network Expansion Next Year
+3. `24` transport — Černý Most je opět o něco čitelnější
 4. `22` architecture — Pražský hrad otestuje v provozu prototyp nového kontrolního stanoviště
 5. `22` development — Praha 5 investuje třetinu rozpočtu do své budoucnosti. Téměř půl miliardy míří do školství
 6. `22` architecture — Rodinný život mezi uměním a architekturou
 7. `21` transport — Historické tramvaje DPP rozvezou v sobotu Betlémské světlo po Praze
 8. `21` architecture — ARCHIP jako první česká škola získal akreditaci RIBA
 9. `20` planning — Praha 5 navrhuje dvě změny Metropolitního plánu
-10. `19` transport — Vlaky ČD z hlavního nádraží v Praze odjíždějí nově až po potvrzení vlakvedoucím
-11. `19` planning — Praha 7 schválila rozpočet na rok 2027
-12. `19` architecture — Jaroslav Čermák. Mýty evropské reality
-13. `16` architecture — Wardrobe House / ŠÉPKA ARCHITEKTI
+10. `19` planning — Praha 7 schválila rozpočet na rok 2027
+11. `19` architecture — Jaroslav Čermák. Mýty evropské reality
+12. `15` transport — 68 podmínek. Klíčovou část rychlejší trati z Prahy do Mladé Boleslavi čeká delší povolování
+13. `15` transport — Trvalé změny autobusů PID od 13. 12. 2026
 14. `14` transport — Trvalé změny PID od ledna 2027: velké změny na Brandýsku, nová linka 424 a prodloužení linky 110
 15. `14` transport — Tisková informace: Změny v dozorčí radě DPP
 16. `14` transport — DPP a odborové organizace podepsaly novou kolektivní smlouvu
-17. `13` public-space — Částečné zpřístupnění parkových cest na Ortenově náměstí
-18. `13` transport — Platnost starších karet Lítačka se prodlužuje do konce roku 2027. Cestujícím doporučujeme přejít na mobilní aplikaci PID Lítačka
-19. `13` transport — Novinky v Tarifu PID od ledna 2027: Sleva pro oceněné dárce krve a jednodušší prokazování studia
-20. `13` transport — Mobilní informační centrum PID Point: Jízdní řády na prosinec a leden
-21. `13` transport — Rostoucí počty srážek chodců s tramvajemi - adventní výzva k obezřetnosti a dodržování bezpečných pravidel
-22. `13` public-space — Vánoční trhy versus veřejný prostor: Komu patří pražská náměstí v adventu?
-23. `8` public-space — Město mezi stránkami. Co si přejí pod stromeček lidé, kteří plánují Prahu?
-24. `6` development — KNIHKUPECTVÍ 23. 12 UZAVŘENO
+17. `13` transport — Do Prahy by se po sedmi letech mohly vrátit přímé lety ze Šanghaje
+18. `13` public-space — Částečné zpřístupnění parkových cest na Ortenově náměstí
+19. `13` transport — Platnost starších karet Lítačka se prodlužuje do konce roku 2027. Cestujícím doporučujeme přejít na mobilní aplikaci PID Lítačka
+20. `13` transport — Novinky v Tarifu PID od ledna 2027: Sleva pro oceněné dárce krve a jednodušší prokazování studia
+21. `13` transport — Mobilní informační centrum PID Point: Jízdní řády na prosinec a leden
+22. `13` transport — Rostoucí počty srážek chodců s tramvajemi - adventní výzva k obezřetnosti a dodržování bezpečných pravidel
+23. `13` public-space — Vánoční trhy versus veřejný prostor: Komu patří pražská náměstí v adventu?
+24. `8` public-space — Město mezi stránkami. Co si přejí pod stromeček lidé, kteří plánují Prahu?
+25. `6` development — KNIHKUPECTVÍ 23. 12 UZAVŘENO
 
 
 ## Decisions
 
-**Wrote:** nothing. No source filed anything new since yesterday. The 24 clusters are the 26 Dec digest less the airport's 18-million-passenger statistic, which has dropped out. None of them has moved: no follow-up decision and no second outlet.
+**Wrote:** nothing. Three clusters are new since yesterday, all transport, and none clears the bar.
 
 **Released:** nothing. The queue was empty before release and is still empty.
 
-**Skipped, all carried over (reasons unchanged, see the 19–26 Dec logs):**
-- *Praha 5 navrhuje dvě změny Metropolitního plánu*: a district asking the city for a change, which is not a decision. Write it if the city adopts the requests or a second outlet picks it up.
-- *Částečné zpřístupnění parkových cest na Ortenově náměstí*: a progress note. Write it when the renovation is finished.
-- The Castle guardhouse prototype: a trial. The Praha 5 and Praha 7 budgets: plans, not construction starts. ČD departure confirmation at the main station: operator procedure. PID permanent changes from January: timetables, mostly outside Prague. Line 5 in Holešovice: temporary routing. Černý Most signs and PID train timetables: minor. Betlémské světlo: seasonal. ARCHIP RIBA accreditation: an institution talking about itself. Rodinný život, Wardrobe House and the Čermák exhibition: a private house and an exhibition. The DPP supervisory board and collective agreement: people and operator business. Lítačka validity and Tarif PID 2027: minor tariff detail. PID Point and the advent safety appeal: notices and campaigns. The Christmas markets essay and Město mezi stránkami: commentary. The CAMP bookshop closure: opening hours.
+**Skipped, new today:**
+- *Prague to Invest CZK 1.7 Billion in Tram Network Expansion Next Year* (Prague Morning): a roundup of 2027 budget lines for tram projects the desk has already covered at contract or construction start (Malovanka–Strahov 25 Aug and 7 Oct, Libuš–Nové Dvory 9 Oct, Počernická/Malešice in September). It is one derivative source, it names no original, and a budget line is a plan rather than a new commitment. Write it if the city publishes something new, like a contract or a construction start for Nákladové nádraží Žižkov–Jarov.
+- *68 podmínek… Všejanská spojka* (Zdopravy): an MŽP EIA screening decision on the Všejany link. The whole 9.2 km route is in the Nymburk and Mladá Boleslav districts (Milovice, Boží Dar, Vanovice, Čachovice), with nothing in Prague. It got through the filter on "z Prahy" in the headline.
+- *Do Prahy by se po sedmi letech mohly vrátit přímé lety ze Šanghaje* (Zdopravy): airline routes, which count as operator business, and only talks so far.
 
-**Sources:** archiweb.cz returned HTTP 429 again, at least the seventeenth run in a row. It needs a human to look at the adapter or its request rate. Dezeen, which timed out yesterday, came back normally today (0 new of 40, all outside the window). Every other source returned normally. `npm ci` hit proxy refusals for unpkg.com and raw.githubusercontent.com but still completed. Validation and the build passed (build exit 0).
+**Skipped, all carried over (reasons unchanged, see the 19–27 Dec logs):**
+- *Praha 5 navrhuje dvě změny Metropolitního plánu*: a district asking the city for a change, which is not a decision. Write it if the city adopts the requests.
+- *Částečné zpřístupnění parkových cest na Ortenově náměstí*: a progress note. Write it when the renovation is finished.
+- The Castle guardhouse prototype: a trial. The Praha 5 and Praha 7 budgets: plans. PID permanent changes (buses from 13 Dec, Brandýsko from January): timetables, mostly outside Prague. Line 5 in Holešovice: temporary routing. Černý Most signs: minor. Betlémské světlo: seasonal. ARCHIP RIBA accreditation: an institution talking about itself. Rodinný život and the Čermák exhibition: a private interior and an exhibition. The DPP supervisory board and collective agreement: people and operator business. Lítačka validity and Tarif PID 2027: minor tariff detail. PID Point and the advent safety appeal: notices and campaigns. The Christmas markets essay and Město mezi stránkami: commentary. The CAMP bookshop closure: opening hours.
+
+**Sources:** archiweb.cz returned HTTP 429 again, at least the eighteenth run in a row. It needs a human to look at the adapter or its request rate. Every other source returned normally. `npm ci` hit proxy refusals for unpkg.com and raw.githubusercontent.com but still completed. Validation and the build passed (build exit 0).
