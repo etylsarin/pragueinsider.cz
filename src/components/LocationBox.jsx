@@ -30,7 +30,6 @@ const LETTERING = {
  * `map` is null for a place our map does not reach, and in a build that could not fetch it. The
  * panel then keeps the words.
  */
-
 const LocationBox = ({ locale, map, location, district, category }) => {
   const accent = CATEGORY_ACCENT[category] || '#B33939'
 

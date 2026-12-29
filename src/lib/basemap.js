@@ -324,7 +324,6 @@ const svgFile = (frame, body) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${frame.width}" height="${frame.height}" viewBox="0 0 ${frame.width * GRID} ${frame.height * GRID}">${body}</svg>`
 
 module.exports = {
-  TILE,
   POINT,
   LINE,
   POLYGON,
