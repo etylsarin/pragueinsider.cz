@@ -289,8 +289,10 @@ function draw(tiles, frame) {
 
   const streets = ['0', '1'].map((level) => {
     const drawn = [...roads.entries()].filter(([key]) => key[0] === level).sort(([a], [b]) => (a < b ? -1 : 1)).map(([, road]) => road)
+    // A bridge's casing ends square, or its round ends lie across the street it lands on.
+    const ends = level === '1' ? ' stroke-linecap="butt"' : ''
     return [
-      ...drawn.filter((road) => road.rank > 0).map((road) => stroke(PALETTE.casing, widthAt(road.width, frame.zoom) + 1.2, road.data)),
+      ...drawn.filter((road) => road.rank > 0).map((road) => stroke(PALETTE.casing, widthAt(road.width, frame.zoom) + 1.2, road.data, ends)),
       ...drawn.map((road) => stroke(PALETTE.road, widthAt(road.width, frame.zoom), road.data)),
     ].join('')
   })
@@ -321,6 +323,7 @@ module.exports = {
   TILE,
   POINT,
   LINE,
+  POLYGON,
   project,
   metresPerPixel,
   openBasemap,

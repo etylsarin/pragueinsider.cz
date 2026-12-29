@@ -1,5 +1,6 @@
 const path = require('path')
 const fs = require('fs/promises')
+const { createHash } = require('crypto')
 const { createFilePath } = require('gatsby-source-filesystem')
 
 const { LOCALES, DEFAULT_LOCALE } = require('./src/config/site')
@@ -7,6 +8,8 @@ const { CATEGORIES } = require('./src/config/categories')
 const { STATIC_PAGES } = require('./src/config/pages')
 const { postPath, categoryPath, homePath, staticPagePath, mapPath } = require('./src/lib/paths')
 const { ogPhotoOverlaySvg, FORMATS } = require('./src/lib/cover')
+const { openBasemap } = require('./src/lib/basemap')
+const { drawLocator } = require('./src/lib/staticmap')
 
 /**
  * Content lives at content/<collection>/<name>/index.<locale>.md.
@@ -136,6 +139,55 @@ exports.createSchemaCustomization = ({ actions }) => {
   `)
 }
 
+const pointKey = ({ lat, lng }) => `${lat}_${lng}`
+
+/** What is drawn already, so that `gatsby develop` does not draw it again on every edit. */
+const locators = new Map()
+
+/**
+ * The sidebar maps, one per place however many articles and languages share it. Written as files into
+ * public/, and returned as what the article page needs to show them.
+ *
+ * Only the build that publishes has to have them. The desk also builds before it commits, on a machine
+ * that may reach the hosts it reads the news from and no others, and an article is not wrong because
+ * its map could not be drawn there.
+ */
+const drawLocators = async (posts, reporter) => {
+  const points = new Map()
+  for (const { frontmatter: { location } } of posts) {
+    if (location?.lat && location?.lng) points.set(pointKey(location), location)
+  }
+
+  try {
+    const basemap = openBasemap()
+    await Promise.all(
+      [...points].map(async ([key, point]) => {
+        if (!locators.has(key)) locators.set(key, await drawLocator(basemap, point))
+      })
+    )
+  } catch (error) {
+    const message = `[prague-insider] the article maps could not be drawn: ${error.message}`
+    if (process.env.GITHUB_ACTIONS) reporter.panicOnBuild(message)
+    else reporter.warn(`${message}. Articles are built without one. The deploy does not go ahead like this.`)
+  }
+
+  const dir = path.join(__dirname, 'public/locator')
+  await fs.mkdir(dir, { recursive: true })
+  const drawn = new Map()
+  for (const key of points.keys()) {
+    const locator = locators.get(key)
+    if (!locator) {
+      if (locators.has(key)) reporter.warn(`[prague-insider] ${key} is outside our map, so its article shows none`)
+      continue
+    }
+    const file = `${key}.${createHash('sha256').update(locator.svg).digest('hex').slice(0, 8)}.svg`
+    await fs.writeFile(path.join(dir, file), locator.svg)
+    drawn.set(key, { src: `/locator/${file}`, ...locator.map })
+  }
+  reporter.info(`[prague-insider] article maps: ${drawn.size}/${points.size} places`)
+  return drawn
+}
+
 exports.createPages = async ({ graphql, actions, reporter }) => {
   const { createPage } = actions
 
@@ -148,7 +200,7 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
         nodes {
           id
           fields { locale slug path }
-          frontmatter { title category date }
+          frontmatter { title category date location { lat lng } }
         }
       }
       pages: allMarkdownRemark(filter: { fields: { collection: { eq: "pages" } } }) {
@@ -180,6 +232,7 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
   }
 
   // --- articles ---------------------------------------------------------------------------
+  const drawn = await drawLocators(posts, reporter)
   const articleTemplate = path.resolve('./src/templates/article.jsx')
   posts.forEach((post) => {
     const { locale, slug } = post.fields
@@ -202,6 +255,7 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
         slug,
         locale,
         relatedIds,
+        locator: drawn.get(pointKey(post.frontmatter.location || {})) || null,
         translationPath: counterpartPath(locale, slug),
         // hreflang only advertises locales that actually exist for this story.
         alternates: LOCALES.filter((l) => published.has(`${l}:${slug}`)).map((l) => ({
