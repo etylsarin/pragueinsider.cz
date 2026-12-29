@@ -352,6 +352,20 @@ function checkFigures(file, fm, body, dir, exists) {
 }
 
 /**
+ * A picture or a frame that the reader's browser would fetch from somebody else, which the privacy page
+ * says no article does. Links are fine: nothing loads until one is followed.
+ */
+const REMOTE_IMAGE = /!\[[^\]]*\]\(\s*<?(?:https?:)?\/\/[^)\s]*/i
+const REMOTE_TAG = /<(?:img|iframe|script)\b[^>]*?\ssrc(?:set)?\s*=\s*["']?\s*(?:https?:)?\/\/[^"'\s>]*/i
+
+function checkRemoteMedia(file, body) {
+  for (const pattern of [REMOTE_IMAGE, REMOTE_TAG]) {
+    const found = pattern.exec(body)
+    if (found) fail(file, `"${found[0]}" would load from another domain, and the privacy page says that no article does`)
+  }
+}
+
+/**
  * Cross-filing. `category` is the desk that owns the article — it decides the cover's colour and
  * motif, the map marker and the label, and each of those needs exactly one answer. `alsoIn` only
  * adds the article to another desk's feed, which is a question with more than one right answer.
@@ -482,6 +496,7 @@ async function validatePosts() {
       // --- body ---
       const body = content.trim()
       checkFigures(file, fm, body, path.join(postsDir, dirName), new Set(files))
+      checkRemoteMedia(file, body)
       if (body.length < MIN_BODY_CHARS) {
         fail(file, `body is ${body.length} chars — below the ${MIN_BODY_CHARS} minimum for a publishable article`)
       }
@@ -641,6 +656,7 @@ async function validateQueue(publishedSlugs) {
 
       const body = content.trim()
       checkFigures(file, fm, body, path.join(queueDir, slug), new Set(files))
+      checkRemoteMedia(file, body)
       if (body.length < MIN_BODY_CHARS) {
         fail(file, `body is ${body.length} chars — below the ${MIN_BODY_CHARS} minimum`)
       }
@@ -722,13 +738,13 @@ async function validateStrings() {
 async function validateHosts() {
   const files = (await fs.readdir(path.join(ROOT, 'src'), { recursive: true }))
     .map((name) => path.join('src', name))
-    .concat((await fs.readdir(ROOT)).filter((name) => /^gatsby-.+\.js$/.test(name)))
-    .filter((name) => /\.(jsx?|css)$/.test(name))
+    .concat((await fs.readdir(ROOT)).filter((name) => /^(gatsby-.+|tailwind\.config)\.js$/.test(name)))
+    .filter((name) => /\.([cm]?jsx?|css)$/.test(name))
   for (const file of files) {
     const text = await fs.readFile(path.join(ROOT, file), 'utf8')
     // With a scheme anywhere, or without one where a string or a CSS url() opens.
-    for (const [, host] of text.matchAll(/(?:https?:|['"`(])\/\/([^/\s'"`)]+)/g)) {
-      if (!CODE_HOSTS.has(host)) fail(file, `names ${host}: the privacy page says nothing loads from there (CODE_HOSTS)`)
+    for (const [, host] of text.matchAll(/(?:https?:|['"`(])\/\/([^/\s'"`)]+)/gi)) {
+      if (!CODE_HOSTS.has(host.toLowerCase())) fail(file, `names ${host}: the privacy page says nothing loads from there (CODE_HOSTS)`)
     }
   }
 }

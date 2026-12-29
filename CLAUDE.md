@@ -146,7 +146,9 @@ correctness bug, not a style choice.
   GitHub, where a missing map stops it before anything is published.
 - **The code may name only the hosts in `CODE_HOSTS`** (`scripts/validate-posts.mjs`). The privacy
   page promises that articles load nothing from another domain and the map page only its map, so the
-  gate refuses any other address under `src/`. Change the promise first, then the list.
+  gate refuses any other address in the code that renders the site, and a remote picture, frame or
+  script in an article. It reads text and knows the usual ways to write one; it does not watch what a
+  page loads. Change the promise first, then the list.
 - **Public funding is not a public-domain licence.** The argument that a visualisation was paid
   for from public money and is therefore free to republish is wrong under Czech law — the studio
   holds the rights even when the city commissioned it, and `úřední dílo` covers statutes and
