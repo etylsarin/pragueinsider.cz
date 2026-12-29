@@ -26,11 +26,9 @@ const { STATIC_PAGES } = require(path.join(ROOT, 'src/config/pages.js'))
 const { reservedSlugs } = require(path.join(ROOT, 'src/lib/paths.js'))
 const { LOCALES } = require(path.join(ROOT, 'src/config/site.js'))
 const { STRINGS } = require(path.join(ROOT, 'src/i18n/ui.js'))
+const { BOUNDS } = require(path.join(ROOT, 'src/config/basemap.js'))
 
 const RESERVED = reservedSlugs()
-
-/** Prague's bounding box, generously drawn. A marker outside it is a data-entry error. */
-const PRAGUE_BOUNDS = { west: 14.15, east: 14.80, south: 49.90, north: 50.22 }
 
 /**
  * Every address the site's code may name. The privacy page promises that articles load nothing from
@@ -246,10 +244,12 @@ function checkLocation(file, fm) {
     if (typeof lat !== 'number' || typeof lng !== 'number') {
       fail(file, 'location must be {lat: number, lng: number}')
     } else if (
-      lat < PRAGUE_BOUNDS.south || lat > PRAGUE_BOUNDS.north ||
-      lng < PRAGUE_BOUNDS.west || lng > PRAGUE_BOUNDS.east
+      // Prague and some way past it. A marker beyond is a data-entry error, and the map page could
+      // not show it.
+      lat < BOUNDS.south || lat > BOUNDS.north ||
+      lng < BOUNDS.west || lng > BOUNDS.east
     ) {
-      fail(file, `location ${lat},${lng} falls outside Prague`)
+      fail(file, `location ${lat},${lng} falls outside Prague and the map we have of it`)
     }
     return
   }
