@@ -129,15 +129,51 @@
   }
 }
 
-/* Leaflet is loaded only on the map page; keep its chrome inside the design system. */
-.leaflet-container {
-  font-family: 'Hanken Grotesk', system-ui, sans-serif;
-  background: theme('colors.surface-container');
+/*
+ * What the interactive map needs of MapLibre's stylesheet, in the design system's shapes. The whole
+ * of it is 70 kB, most of it icons for controls we do not show, and Gatsby writes every stylesheet
+ * into the head of every page.
+ */
+.maplibregl-map {
+  @apply relative overflow-hidden bg-surface-container;
 }
 
-.leaflet-popup-content-wrapper,
-.leaflet-popup-tip {
-  border-radius: 0;
-  box-shadow: none;
-  border: 1px solid theme('colors.outline-variant');
+.maplibregl-canvas {
+  @apply absolute left-0 top-0;
+}
+
+.maplibregl-canvas:focus-visible {
+  outline-offset: -3px;
+}
+
+.maplibregl-canvas-container.maplibregl-interactive {
+  @apply cursor-grab select-none;
+}
+
+.maplibregl-canvas-container.maplibregl-interactive:active {
+  @apply cursor-grabbing;
+}
+
+/* The map takes one finger and two; without this the browser scrolls and zooms the page as well. */
+.maplibregl-canvas-container.maplibregl-touch-drag-pan,
+.maplibregl-canvas-container.maplibregl-touch-drag-pan .maplibregl-canvas {
+  touch-action: none;
+}
+
+.maplibregl-marker,
+.maplibregl-popup {
+  @apply absolute left-0 top-0;
+  will-change: transform;
+}
+
+.maplibregl-popup {
+  @apply flex pointer-events-none z-20;
+}
+
+.maplibregl-popup-content {
+  @apply relative bg-surface border border-outline-variant pointer-events-auto;
+}
+
+.maplibregl-popup-close-button {
+  @apply absolute right-0 top-0 w-8 h-8 text-headline-sm leading-none text-on-surface-variant hover:text-primary;
 }

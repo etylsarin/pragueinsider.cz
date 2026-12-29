@@ -26,7 +26,7 @@ const MapTemplate = ({ data, pageContext }) => {
     setUncoveredOnly(new URLSearchParams(window.location.search).has(UNCOVERED_PARAM))
   }, [])
 
-  // Leaflet reads `window` at import time, so it can only be pulled in after hydration.
+  // MapLibre needs a browser and weighs a megabyte, so it comes after hydration and only here.
   useEffect(() => {
     let cancelled = false
     import('../components/MapView').then((module) => {
@@ -92,7 +92,7 @@ const MapTemplate = ({ data, pageContext }) => {
           )}
 
           {/* Renders server-side too, so the geotagged archive stays crawlable without JS. */}
-          <section className="mt-section-gap">
+          <section id="map-articles" tabIndex={-1} className="mt-section-gap scroll-mt-24">
             <h2 className="text-label-caps font-label-caps text-primary border-b border-tertiary/40 pb-2 mb-stack-md">
               {t(locale, 'home.latest')}
             </h2>

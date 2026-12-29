@@ -1,7 +1,7 @@
 import React from 'react'
 
 /**
- * The mockup uses Material Symbols, but the site needs six glyphs and a webfont round-trip
+ * The mockup uses Material Symbols, but the site needs ten glyphs and a webfont round-trip
  * would cost more than the icons. These are hand-traced equivalents on the same 24px grid.
  */
 const PATHS = {
@@ -12,6 +12,8 @@ const PATHS = {
   map: 'M9 4L3 7v13l6-3 6 3 6-3V4l-6 3-6-3zm0 0v13m6-10v13',
   link: 'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1',
   arrowRight: 'M5 12h14M13 6l6 6-6 6',
+  plus: 'M12 5v14M5 12h14',
+  minus: 'M5 12h14',
   rss: 'M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16',
 }
 

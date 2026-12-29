@@ -52,6 +52,8 @@ const PALETTE = {
   building: tint('#42362b', GROUND, 0.1),
   road: '#fcf9f8', // surface
   casing: OUTLINE,
+  // For a view of the whole city, where the outlines of its streets would be all there is to see.
+  casingPale: tint(OUTLINE, GROUND, 0.55),
   rail: tint('#7f756e', GROUND, 0.6),
 }
 
