@@ -7,7 +7,7 @@
  * and it is the one made on the Editorial Standards page.
  *
  * Usage:
- *   node scripts/validate-posts.mjs                 validate content/posts, content/pages and the UI text
+ *   node scripts/validate-posts.mjs                 validate the content, the UI text and the hosts the code names
  *   node scripts/validate-posts.mjs --check-links   also HEAD every source URL (slow, networked)
  *   node scripts/validate-posts.mjs --quiet         only print problems
  */
@@ -31,6 +31,19 @@ const RESERVED = reservedSlugs()
 
 /** Prague's bounding box, generously drawn. A marker outside it is a data-entry error. */
 const PRAGUE_BOUNDS = { west: 14.15, east: 14.80, south: 49.90, north: 50.22 }
+
+/**
+ * Every address the site's code may name. The privacy page promises that articles load nothing from
+ * another domain and that the map page loads only its map, and a tile or font URL pasted into a
+ * component breaks that promise without breaking the build. To add a host, check that page first.
+ */
+const CODE_HOSTS = new Set([
+  'www.pragueinsider.cz',
+  'tiles.monkilabs.dev', // the map
+  'www.openstreetmap.org', // links in the map's credit
+  'protomaps.com',
+  'www.w3.org', // the SVG namespace, which nothing fetches
+])
 
 const MIN_BODY_CHARS = 800
 const PLACEHOLDERS = [/\bTODO\b/, /\bTKTK\b/i, /\bXXX\b/, /\[insert/i, /\bLorem ipsum\b/i, /\bFIXME\b/]
@@ -705,6 +718,21 @@ async function validateStrings() {
   return keys.size
 }
 
+/** The code that renders the site names no address outside CODE_HOSTS. */
+async function validateHosts() {
+  const files = (await fs.readdir(path.join(ROOT, 'src'), { recursive: true }))
+    .map((name) => path.join('src', name))
+    .concat((await fs.readdir(ROOT)).filter((name) => /^gatsby-.+\.js$/.test(name)))
+    .filter((name) => /\.(jsx?|css)$/.test(name))
+  for (const file of files) {
+    const text = await fs.readFile(path.join(ROOT, file), 'utf8')
+    // With a scheme anywhere, or without one where a string or a CSS url() opens.
+    for (const [, host] of text.matchAll(/(?:https?:|['"`(])\/\/([^/\s'"`)]+)/g)) {
+      if (!CODE_HOSTS.has(host)) fail(file, `names ${host}: the privacy page says nothing loads from there (CODE_HOSTS)`)
+    }
+  }
+}
+
 /** Optional network pass — off by default so the gate stays fast and offline-safe. */
 async function checkLinks() {
   const postsDir = path.join(ROOT, 'content/posts')
@@ -761,6 +789,7 @@ async function main() {
   const queueCount = await validateQueue(posts.slugs)
   const pageCount = await validatePages()
   const stringCount = await validateStrings()
+  await validateHosts()
   let linkCount = 0
   if (args.includes('--check-links')) linkCount = await checkLinks()
 

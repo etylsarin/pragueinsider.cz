@@ -1,7 +1,7 @@
 ---
 title: Ochrana soukromí
 dek: "Co o vás tento web sbírá. Krátká odpověď: nic."
-updated: 2026-08-01
+updated: 2026-12-29
 ---
 
 Prague Insider je statický web. Nemá uživatelské účty, diskuse, databázi newsletteru ani reklamní síť.
@@ -20,9 +20,12 @@ K těmto logům nemáme přístup.
 
 ## Stránka s mapou
 
-[Mapa](/mapa/) načítá podkladové dlaždice od služby CARTO, čímž se CARTO nutně dozví vaši IP adresu.
-Žádná jiná stránka nenačítá nic z cizí domény. Pokud si nepřejete s CARTO komunikovat vůbec, prostě
-mapu neotvírejte — všechny články fungují i bez ní.
+Z jiné domény načítá data jen [mapa](/mapa/). Mapový podklad si bere z adresy tiles.monkilabs.dev,
+kde máme vlastní kopii mapy. Doručuje ho služba Cloudflare, a ta proto vidí IP adresu každého, kdo
+stránku s mapou otevře. Komu to vadí, ať mapu neotvírá: o žádný článek tím nepřijde.
+
+Samotné články z cizích domén nenačítají nic. Mapka vedle textu je obrázek uložený přímo na tomto
+webu.
 
 ## Odkazy ven
 
