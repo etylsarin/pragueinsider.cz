@@ -67,6 +67,11 @@ scripts/make-covers.mjs                          writes the desk plates into sta
 static/covers/                                   the plates, generated once and committed
 src/lib/cover.js                                 the desk plates and the photo OG overlay
 src/config/{site,categories,pages}.js            single source of truth for routes and taxonomy
+src/config/basemap.js                            where the map tiles are, their colours and credit
+src/lib/basemap.js                               reads the tiles and draws them, for the build
+src/lib/staticmap.js                             the small map beside an article
+src/lib/mapstyle.js                              the same map for the interactive map page
+scripts/make-diagram.mjs                         a cover that is a route drawn on that map
 src/lib/paths.js                                 every URL on the site is built here
 tailwind.config.js                               design tokens, ported from design/DESIGN.md
 ```
@@ -149,6 +154,16 @@ than guessing — those values are shown to the desk.
 
 The two `*ByDefault` flags carry most of the filtering: a specialist outlet is trusted on topic, a
 general news source has to prove each story against the keyword lists in `scripts/lib/relevance.mjs`.
+
+## Maps
+
+Every map on the site comes from one extract of [OpenStreetMap](https://www.openstreetmap.org/copyright)
+data in [Protomaps](https://protomaps.com) tiles, hosted at `tiles.monkilabs.dev`. The maps beside the
+articles are drawn during the build and served from the site itself, so an article loads nothing from
+another domain. Only the map page reads the tiles in the browser, with MapLibre.
+
+So a build reads the tiles too. When it cannot, it fails on GitHub, where the result would be
+published. Anywhere else it warns and leaves the article maps out.
 
 ## Deployment
 

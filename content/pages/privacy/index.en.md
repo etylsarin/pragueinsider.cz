@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 dek: "What this site collects about you. The short version is: nothing."
-updated: 2026-08-01
+updated: 2026-12-29
 ---
 
 Prague Insider is a static website. There is no account system, no comment system, no newsletter
@@ -21,9 +21,13 @@ We have no access to those logs.
 
 ## The map page
 
-The [map](/en/map/) loads background tiles from CARTO, which necessarily reveals your IP address to
-CARTO for the tiles you request. No other page loads anything from another domain. If you would
-rather not contact CARTO at all, simply do not open the map — every article page works without it.
+The [map page](/en/map/) is the only page that loads anything from another domain. Its background
+map comes from tiles.monkilabs.dev, which is our own copy of the map, served through Cloudflare. That
+means Cloudflare sees your IP address when you open the page. If you would rather it did not, leave
+the map closed: every article works without it.
+
+Articles load nothing from another domain. The small map beside an article is a drawing we publish
+with the page, like any other picture on it.
 
 ## Links out
 

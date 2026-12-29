@@ -28,14 +28,15 @@
 
 import fs from 'node:fs/promises'
 import path from 'node:path'
+import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import { USER_AGENT } from './lib/http.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const PLACES_PATH = path.join(ROOT, 'data', 'places.json')
 
-/** The same box the validator rejects pins outside of. Nominatim is asked not to leave it. */
-const PRAGUE_BOUNDS = { west: 14.15, east: 14.8, south: 49.9, north: 50.22 }
+/** What our map covers, which the validator holds a pin to as well. Nominatim is asked not to leave it. */
+const { BOUNDS: PRAGUE_BOUNDS } = createRequire(import.meta.url)(path.join(ROOT, 'src/config/basemap.js'))
 
 /**
  * Prague's stories do not always stop at Prague's boundary. The D0 ring reaches the D1 at

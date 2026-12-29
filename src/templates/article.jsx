@@ -13,7 +13,7 @@ import { categoryPath } from '../lib/paths'
 import { siteMetadata } from '../config/site'
 
 const ArticleTemplate = ({ data, pageContext }) => {
-  const { locale, translationPath } = pageContext
+  const { locale, locator, translationPath } = pageContext
   const post = data.post
   const related = data.related.nodes
   const fm = post.frontmatter
@@ -206,6 +206,7 @@ const ArticleTemplate = ({ data, pageContext }) => {
           {fm.location?.lat && fm.location?.lng ? (
             <LocationBox
               locale={locale}
+              map={locator}
               location={fm.location}
               district={fm.district}
               category={fm.category}

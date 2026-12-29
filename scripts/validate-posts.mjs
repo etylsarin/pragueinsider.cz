@@ -7,7 +7,7 @@
  * and it is the one made on the Editorial Standards page.
  *
  * Usage:
- *   node scripts/validate-posts.mjs                 validate content/posts, content/pages and the UI text
+ *   node scripts/validate-posts.mjs                 validate the content, the UI text and the hosts the code names
  *   node scripts/validate-posts.mjs --check-links   also HEAD every source URL (slow, networked)
  *   node scripts/validate-posts.mjs --quiet         only print problems
  */
@@ -26,11 +26,22 @@ const { STATIC_PAGES } = require(path.join(ROOT, 'src/config/pages.js'))
 const { reservedSlugs } = require(path.join(ROOT, 'src/lib/paths.js'))
 const { LOCALES } = require(path.join(ROOT, 'src/config/site.js'))
 const { STRINGS } = require(path.join(ROOT, 'src/i18n/ui.js'))
+const { BOUNDS } = require(path.join(ROOT, 'src/config/basemap.js'))
 
 const RESERVED = reservedSlugs()
 
-/** Prague's bounding box, generously drawn. A marker outside it is a data-entry error. */
-const PRAGUE_BOUNDS = { west: 14.15, east: 14.80, south: 49.90, north: 50.22 }
+/**
+ * Every address the site's code may name. The privacy page promises that articles load nothing from
+ * another domain and that the map page loads only its map, and a tile or font URL pasted into a
+ * component breaks that promise without breaking the build. To add a host, check that page first.
+ */
+const CODE_HOSTS = new Set([
+  'www.pragueinsider.cz',
+  'tiles.monkilabs.dev', // the map
+  'www.openstreetmap.org', // links in the map's credit
+  'protomaps.com',
+  'www.w3.org', // the SVG namespace, which nothing fetches
+])
 
 const MIN_BODY_CHARS = 800
 const PLACEHOLDERS = [/\bTODO\b/, /\bTKTK\b/i, /\bXXX\b/, /\[insert/i, /\bLorem ipsum\b/i, /\bFIXME\b/]
@@ -233,10 +244,12 @@ function checkLocation(file, fm) {
     if (typeof lat !== 'number' || typeof lng !== 'number') {
       fail(file, 'location must be {lat: number, lng: number}')
     } else if (
-      lat < PRAGUE_BOUNDS.south || lat > PRAGUE_BOUNDS.north ||
-      lng < PRAGUE_BOUNDS.west || lng > PRAGUE_BOUNDS.east
+      // Prague and some way past it. A marker beyond is a data-entry error, and the map page could
+      // not show it.
+      lat < BOUNDS.south || lat > BOUNDS.north ||
+      lng < BOUNDS.west || lng > BOUNDS.east
     ) {
-      fail(file, `location ${lat},${lng} falls outside Prague`)
+      fail(file, `location ${lat},${lng} falls outside Prague and the map we have of it`)
     }
     return
   }
@@ -335,6 +348,20 @@ function checkFigures(file, fm, body, dir, exists) {
     if (!exists.has(picture.file)) {
       fail(file, `the body shows "${picture.file}", which is not in ${path.relative(ROOT, dir)}`)
     }
+  }
+}
+
+/**
+ * A picture or a frame that the reader's browser would fetch from somebody else, which the privacy page
+ * says no article does. Links are fine: nothing loads until one is followed.
+ */
+const REMOTE_IMAGE = /!\[[^\]]*\]\(\s*<?(?:https?:)?\/\/[^)\s]*/i
+const REMOTE_TAG = /<(?:img|iframe|script)\b[^>]*?\ssrc(?:set)?\s*=\s*["']?\s*(?:https?:)?\/\/[^"'\s>]*/i
+
+function checkRemoteMedia(file, body) {
+  for (const pattern of [REMOTE_IMAGE, REMOTE_TAG]) {
+    const found = pattern.exec(body)
+    if (found) fail(file, `"${found[0]}" would load from another domain, and the privacy page says that no article does`)
   }
 }
 
@@ -469,6 +496,7 @@ async function validatePosts() {
       // --- body ---
       const body = content.trim()
       checkFigures(file, fm, body, path.join(postsDir, dirName), new Set(files))
+      checkRemoteMedia(file, body)
       if (body.length < MIN_BODY_CHARS) {
         fail(file, `body is ${body.length} chars — below the ${MIN_BODY_CHARS} minimum for a publishable article`)
       }
@@ -628,6 +656,7 @@ async function validateQueue(publishedSlugs) {
 
       const body = content.trim()
       checkFigures(file, fm, body, path.join(queueDir, slug), new Set(files))
+      checkRemoteMedia(file, body)
       if (body.length < MIN_BODY_CHARS) {
         fail(file, `body is ${body.length} chars — below the ${MIN_BODY_CHARS} minimum`)
       }
@@ -705,6 +734,21 @@ async function validateStrings() {
   return keys.size
 }
 
+/** The code that renders the site names no address outside CODE_HOSTS. */
+async function validateHosts() {
+  const files = (await fs.readdir(path.join(ROOT, 'src'), { recursive: true }))
+    .map((name) => path.join('src', name))
+    .concat((await fs.readdir(ROOT)).filter((name) => /^(gatsby-.+|tailwind\.config)\.js$/.test(name)))
+    .filter((name) => /\.([cm]?jsx?|css)$/.test(name))
+  for (const file of files) {
+    const text = await fs.readFile(path.join(ROOT, file), 'utf8')
+    // With a scheme anywhere, or without one where a string or a CSS url() opens.
+    for (const [, host] of text.matchAll(/(?:https?:|['"`(])\/\/([^/\s'"`)]+)/gi)) {
+      if (!CODE_HOSTS.has(host.toLowerCase())) fail(file, `names ${host}: the privacy page says nothing loads from there (CODE_HOSTS)`)
+    }
+  }
+}
+
 /** Optional network pass — off by default so the gate stays fast and offline-safe. */
 async function checkLinks() {
   const postsDir = path.join(ROOT, 'content/posts')
@@ -761,6 +805,7 @@ async function main() {
   const queueCount = await validateQueue(posts.slugs)
   const pageCount = await validatePages()
   const stringCount = await validateStrings()
+  await validateHosts()
   let linkCount = 0
   if (args.includes('--check-links')) linkCount = await checkLinks()
 
