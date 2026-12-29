@@ -173,7 +173,3 @@
 .maplibregl-popup-content {
   @apply relative bg-surface border border-outline-variant pointer-events-auto;
 }
-
-.maplibregl-popup-close-button {
-  @apply absolute right-0 top-0 w-8 h-8 text-headline-sm leading-none text-on-surface-variant hover:text-primary;
-}

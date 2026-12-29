@@ -13,8 +13,10 @@ const ASSETS_URL = HOST
 const HANDOVER_ZOOM = 13
 const MAX_ZOOM = 15
 
-/** What the near file covers. The interactive map is kept to it, so nobody can pan into nothing. */
+/** What the near file covers. The gate refuses an article whose pin is outside it. */
 const BOUNDS = { west: 14.1543, south: 49.8969, east: 14.777, north: 50.2224 }
+/** What the far file covers. */
+const FAR_BOUNDS = { west: 13.734, south: 49.627, east: 15.197, north: 50.492 }
 
 /**
  * OpenStreetMap's licence asks for the credit, with the link, wherever the map is shown. Protomaps
@@ -64,6 +66,7 @@ module.exports = {
   HANDOVER_ZOOM,
   MAX_ZOOM,
   BOUNDS,
+  FAR_BOUNDS,
   CREDITS,
   PALETTE,
 }

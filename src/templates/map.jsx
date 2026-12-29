@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { graphql } from 'gatsby'
 import Layout from '../components/Layout'
 import Seo from '../components/Seo'
@@ -20,18 +20,28 @@ const UNCOVERED_PARAM = 'uncovered'
 const MapTemplate = ({ data, pageContext }) => {
   const { locale, translationPath } = pageContext
   const [mapModule, setMapModule] = useState(null)
+  const [unavailable, setUnavailable] = useState(false)
   const [uncoveredOnly, setUncoveredOnly] = useState(false)
 
   useEffect(() => {
     setUncoveredOnly(new URLSearchParams(window.location.search).has(UNCOVERED_PARAM))
   }, [])
 
-  // MapLibre needs a browser and weighs a megabyte, so it comes after hydration and only here.
+  const onUnavailable = useCallback(() => setUnavailable(true), [])
+
+  // MapLibre needs a browser and weighs a megabyte, so it comes after hydration and only here. A browser
+  // too old for it cannot read the script at all. Left alone, that failure makes Gatsby load the page
+  // again, and again, without end.
   useEffect(() => {
     let cancelled = false
-    import('../components/MapView').then((module) => {
-      if (!cancelled) setMapModule(module)
-    })
+    import('../components/MapView')
+      .then((module) => {
+        if (!cancelled) setMapModule(module)
+      })
+      .catch((error) => {
+        console.error('[prague-insider] the map script did not load', error)
+        if (!cancelled) setUnavailable(true)
+      })
     return () => {
       cancelled = true
     }
@@ -78,16 +88,21 @@ const MapTemplate = ({ data, pageContext }) => {
         </p>
       ) : (
         <>
-          {MapView ? (
+          {MapView && !unavailable ? (
             <>
-              <MapView locale={locale} posts={posts} />
+              <MapView locale={locale} posts={posts} onUnavailable={onUnavailable} />
               <MapLegend locale={locale} />
             </>
           ) : (
-            <div className="w-full h-[60vh] min-h-[420px] border border-tertiary/40 bg-surface-container flex items-center justify-center">
-              <span className="text-label-caps font-label-caps text-on-surface-variant">
-                {t(locale, 'map.loading')}
-              </span>
+            <div
+              role="status"
+              className="w-full h-[60vh] min-h-[420px] border border-tertiary/40 bg-surface-container flex items-center justify-center p-6"
+            >
+              {unavailable ? (
+                <p className="text-body-lg font-body-lg text-on-surface-variant max-w-md text-center">{t(locale, 'map.unavailable')}</p>
+              ) : (
+                <span className="text-label-caps font-label-caps text-on-surface-variant">{t(locale, 'map.loading')}</span>
+              )}
             </div>
           )}
 

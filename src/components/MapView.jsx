@@ -6,7 +6,7 @@ import { Link } from 'gatsby'
 import Icon from './Icon'
 import { t } from '../i18n/ui'
 import { getCategory, CATEGORIES } from '../config/categories'
-import { BOUNDS, CREDITS } from '../config/basemap'
+import { BOUNDS, FAR_BOUNDS, CREDITS, HANDOVER_ZOOM } from '../config/basemap'
 import { mapStyle } from '../lib/mapstyle'
 import { CATEGORY_ACCENT } from '../lib/cover'
 import { postPath } from '../lib/paths'
@@ -30,9 +30,19 @@ const PRAGUE_CENTER = [14.4378, 50.0755]
 /** MapLibre counts zoom in 512 px tiles: its 11 shows what a map of 256 px tiles calls 12. */
 const ZOOM = 11
 const MAX_ZOOM = 17
+/** The whole city on a phone, and still room around it to move the map until a popup fits. */
+const MIN_ZOOM = 9.5
+
+/** What the file on show at this zoom covers, which the map is kept to: nobody can pan into nothing. */
+const boundsAt = (zoom) => {
+  const { west, south, east, north } = zoom < HANDOVER_ZOOM ? FAR_BOUNDS : BOUNDS
+  return [west, south, east, north]
+}
 
 /** What a marker's popup keeps clear of the map's edges. */
 const MARGIN = 12
+/** From the middle of a marker to its edge, and to its popup. */
+const MARKER = { half: 12, offset: 14 }
 
 /**
  * One marker per place, with every article about it. Two markers on one point would leave the lower
@@ -69,26 +79,57 @@ const markerButton = ({ posts }, locale) => {
   return button
 }
 
-/** Moves the map just far enough for the whole popup to be on it. */
+/** Moves the map just far enough for the whole popup to be on it, and the marker it belongs to. */
 const bringIntoView = (map, popup) => {
   const frame = map.getContainer().getBoundingClientRect()
   const box = popup.getElement().getBoundingClientRect()
-  const over = (low, high, from, to) => Math.min(0, low - from - MARGIN) || Math.max(0, high - to + MARGIN)
-  const by = [over(box.left, box.right, frame.left, frame.right), over(box.top, box.bottom, frame.top, frame.bottom)]
+  const { x, y } = map.project(popup.getLngLat())
+  const over = (low, high, pin, room) =>
+    Math.min(0, Math.min(low, pin - MARKER.half) - MARGIN) || Math.max(0, Math.max(high, pin + MARKER.half) - room + MARGIN)
+  const by = [
+    over(box.left - frame.left, box.right - frame.left, x, frame.width),
+    over(box.top - frame.top, box.bottom - frame.top, y, frame.height),
+  ]
   if (by[0] || by[1]) map.panBy(by)
 }
 
-const MapView = ({ locale, posts }) => {
+/**
+ * Moves the map to a marker that the keyboard has reached and the reader cannot see, because it is off
+ * the map or under one of our controls.
+ */
+const uncover = (map, at) => {
+  // An earlier move may be under way, and would carry a marker that is in view now out of it again.
+  map.stop()
+  const frame = map.getContainer()
+  const { left, top } = frame.getBoundingClientRect()
+  const { x, y } = map.project(at)
+  const { half } = MARKER
+  const inside = x >= half && y >= half && x <= frame.clientWidth - half && y <= frame.clientHeight - half
+  const covered = [...frame.parentElement.querySelectorAll('[data-over-map]')].some((control) => {
+    const box = control.getBoundingClientRect()
+    return left + x + half > box.left && left + x - half < box.right && top + y + half > box.top && top + y - half < box.bottom
+  })
+  if (!inside || covered) map.panTo(at)
+}
+
+/** "3 články", "5 článků", "3 articles". Only for more than one. */
+const articleCount = (count, locale) =>
+  `${count} ${t(locale, new Intl.PluralRules(locale).select(count) === 'few' ? 'map.articlesFew' : 'map.articlesMany')}`
+
+const MapView = ({ locale, posts, onUnavailable }) => {
   const container = useRef(null)
   const [map, setMap] = useState(null)
-  const [trouble, setTrouble] = useState(null)
+  const [noBackground, setNoBackground] = useState(false)
   const [openKey, setOpenKey] = useState(null)
   const [popupContent] = useState(() => document.createElement('div'))
+  const [scrolls, setScrolls] = useState(false)
+  const scroller = useRef(null)
   const buttons = useRef(new Map())
   const openedByKey = useRef(false)
 
   const places = useMemo(() => placesOf(posts), [posts])
   const open = places.find((place) => place.key === openKey) || null
+  const count = open?.posts.length > 1 ? articleCount(open.posts.length, locale) : undefined
 
   useEffect(() => {
     let created
@@ -98,8 +139,9 @@ const MapView = ({ locale, posts }) => {
         style: mapStyle(locale),
         center: PRAGUE_CENTER,
         zoom: ZOOM,
+        minZoom: MIN_ZOOM,
         maxZoom: MAX_ZOOM,
-        maxBounds: [BOUNDS.west, BOUNDS.south, BOUNDS.east, BOUNDS.north],
+        maxBounds: boundsAt(ZOOM),
         // The page scrolls past the map instead of getting stuck in it.
         scrollZoom: false,
         // North up and flat, whatever two fingers or the arrow keys do.
@@ -107,26 +149,50 @@ const MapView = ({ locale, posts }) => {
         touchPitch: false,
         maxPitch: 0,
         attributionControl: false,
-        locale: { 'Map.Title': t(locale, 'map.title'), 'Popup.Close': t(locale, 'map.closePopup') },
+        locale: { 'Map.Title': t(locale, 'map.title') },
       })
     } catch (error) {
       console.error('[prague-insider] there is no map', error)
-      setTrouble('map.unavailable')
+      onUnavailable()
       return undefined
     }
     created.touchZoomRotate.disableRotation()
     created.keyboard.disableRotation()
+    let closeUp = ZOOM >= HANDOVER_ZOOM
+    created.on('zoom', () => {
+      const now = created.getZoom() >= HANDOVER_ZOOM
+      if (now === closeUp) return
+      closeUp = now
+      created.setMaxBounds(boundsAt(created.getZoom()))
+    })
+    // One tile that fails leaves a gap in the map, which is no reason to say that there is none. Each
+    // file is the whole background in its own zooms, so it is the one on show that counts.
+    const failed = new Set()
+    const loaded = new Set()
+    const checkBackground = () => {
+      const shown = created.getZoom() < HANDOVER_ZOOM ? 'far' : 'near'
+      setNoBackground(failed.has(shown) && !loaded.has(shown))
+    }
     created.on('error', ({ error, sourceId }) => {
       console.error('[prague-insider] map', error)
-      if (/^Worker failed to load/.test(error?.message)) setTrouble('map.unavailable')
-      else if (sourceId) setTrouble((earlier) => earlier || 'map.noBackground')
+      if (/^Worker failed to load/.test(error?.message)) onUnavailable()
+      if (!sourceId) return
+      failed.add(sourceId)
+      // MapLibre says that it is idle only after a frame, and a file that cannot be opened draws none.
+      created.triggerRepaint()
     })
+    created.on('data', ({ sourceId, tile }) => {
+      if (tile?.state !== 'loaded' || loaded.has(sourceId)) return
+      loaded.add(sourceId)
+      checkBackground()
+    })
+    created.on('idle', checkBackground)
     setMap(created)
     return () => {
       created.remove()
       setMap(null)
     }
-  }, [locale])
+  }, [locale, onUnavailable])
 
   useEffect(() => {
     if (!map) return undefined
@@ -136,7 +202,11 @@ const MapView = ({ locale, posts }) => {
         // The map closes the open popup on any click it hears of.
         event.stopPropagation()
         openedByKey.current = event.detail === 0
-        setOpenKey(place.key)
+        setOpenKey((key) => (key === place.key ? null : place.key))
+      })
+      element.addEventListener('focus', () => {
+        // Not after a click: whoever clicked it can see it, and the map would move under the pointer.
+        if (element.matches(':focus-visible')) uncover(map, place.at)
       })
       buttons.current.set(place.key, element)
       return new maplibregl.Marker({ element }).setLngLat(place.at).addTo(map)
@@ -150,23 +220,23 @@ const MapView = ({ locale, posts }) => {
   useEffect(() => {
     if (!map || !open) return undefined
     // Its content is there by now, drawn by the portal below.
-    const popup = new maplibregl.Popup({ offset: 14, maxWidth: '300px', focusAfterOpen: false })
+    const popup = new maplibregl.Popup({ offset: MARKER.offset, maxWidth: '300px', focusAfterOpen: false, closeButton: false })
       .setLngLat(open.at)
       .setDOMContent(popupContent)
       .addTo(map)
+    setScrolls(scroller.current.scrollHeight > scroller.current.clientHeight)
     bringIntoView(map, popup)
     // MapLibre would move focus as well, but with the ring that is for a keyboard after a mouse too.
     popupContent.querySelector('a')?.focus({ preventScroll: true, focusVisible: openedByKey.current })
     const button = buttons.current.get(open.key)
     button?.setAttribute('aria-expanded', 'true')
 
-    const close = () => {
-      const hadFocus = popup.getElement()?.contains(document.activeElement)
-      setOpenKey((key) => (key === open.key ? null : key))
-      if (hadFocus) button?.focus()
-    }
+    // A click on the map closes it too. The focus is then on the map, where the reader put it.
+    const close = () => setOpenKey((key) => (key === open.key ? null : key))
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') close()
+      if (event.key !== 'Escape') return
+      if (popupContent.contains(document.activeElement)) button?.focus()
+      close()
     }
     popup.on('close', close)
     const frame = map.getContainer()
@@ -179,25 +249,22 @@ const MapView = ({ locale, posts }) => {
     }
   }, [map, open, popupContent])
 
-  if (trouble === 'map.unavailable') {
-    return (
-      <div className="w-full h-[60vh] min-h-[420px] border border-tertiary/40 bg-surface-container flex items-center justify-center p-6">
-        <p role="status" className="text-body-lg font-body-lg text-on-surface-variant max-w-md text-center">
-          {t(locale, trouble)}
-        </p>
-      </div>
-    )
+  /** The popup's own button. The focus leaves before the popup does, or it would be lost with it. */
+  const closeOpen = (event) => {
+    const byKey = event.detail === 0
+    buttons.current.get(openKey)?.focus({ focusVisible: byKey, preventScroll: !byKey })
+    setOpenKey(null)
   }
 
   return (
-    <div className="relative border border-tertiary/40">
+    <div className="relative border border-tertiary/40" style={{ '--map-height': 'max(60vh, 420px)' }}>
       <a
         href="#map-articles"
         className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-20 focus:bg-primary focus:text-on-primary focus:px-3 focus:py-2 text-label-caps font-label-caps"
       >
         {t(locale, 'map.skip')}
       </a>
-      <div className="absolute left-3 top-3 z-10 flex flex-col border border-tertiary/40 bg-surface divide-y divide-tertiary/40">
+      <div data-over-map className="absolute left-3 top-3 z-10 flex flex-col border border-tertiary/40 bg-surface divide-y divide-tertiary/40">
         {[
           ['plus', 'map.zoomIn', () => map?.zoomIn()],
           ['minus', 'map.zoomOut', () => map?.zoomOut()],
@@ -214,15 +281,15 @@ const MapView = ({ locale, posts }) => {
         ))}
       </div>
 
-      <div ref={container} className="w-full h-[60vh] min-h-[420px]" />
+      <div ref={container} className="w-full h-[var(--map-height)]" />
 
-      {trouble ? (
-        <p role="status" className="absolute left-16 right-3 top-3 z-10 bg-surface border border-tertiary/40 px-3 py-2 text-caption font-caption text-on-surface-variant">
-          {t(locale, trouble)}
+      {noBackground ? (
+        <p data-over-map role="status" className="absolute left-16 right-3 top-3 z-10 bg-surface border border-tertiary/40 px-3 py-2 text-caption font-caption text-on-surface-variant">
+          {t(locale, 'map.noBackground')}
         </p>
       ) : null}
 
-      <p className="absolute right-0 bottom-0 z-10 bg-surface/90 px-2 py-1 text-caption font-caption text-on-surface-variant">
+      <p data-over-map className="absolute right-0 bottom-0 z-10 bg-surface/90 px-2 py-1 text-caption font-caption text-on-surface-variant">
         {CREDITS.map(({ name, href }, i) => (
           <React.Fragment key={href}>
             {i ? ' · ' : null}
@@ -235,27 +302,54 @@ const MapView = ({ locale, posts }) => {
 
       {createPortal(
         open ? (
-          <ul className="max-h-60 overflow-y-auto p-4 pr-8 space-y-4">
-            {open.posts.map((post) => {
-              const category = getCategory(post.category)
-              return (
-                <li key={post.slug}>
-                  <span className="text-label-caps font-label-caps text-on-surface-variant block">
-                    {category ? category.label[locale] : post.category} · {formatDate(post.date, locale)}
-                  </span>
-                  <Link
-                    to={postPath(locale, post.slug)}
-                    className="text-body-md font-body-md font-bold text-primary hover:text-brick-accent block mt-1"
-                  >
-                    {post.title}
-                  </Link>
-                  {post.district ? (
-                    <span className="text-caption font-caption text-on-surface-variant block mt-1">{post.district}</span>
-                  ) : null}
-                </li>
-              )
-            })}
-          </ul>
+          // As tall as the map allows with the marker on it as well: MARGIN twice, and the marker.
+          <div key={open.key} className="relative flex flex-col max-h-[calc(var(--map-height)-3.5rem)]">
+            {count ? (
+              <p className="shrink-0 border-b border-outline-variant pl-4 pr-10 py-2 text-label-caps font-label-caps text-primary">
+                {count}
+              </p>
+            ) : null}
+            <div
+              ref={scroller}
+              tabIndex={scrolls ? 0 : undefined}
+              role={count && 'group'}
+              aria-label={count}
+              className="overflow-y-auto overscroll-contain focus-visible:-outline-offset-2"
+            >
+              <ul className={`space-y-4 pl-4 pt-4 ${count ? 'pr-4' : 'pr-10'}`}>
+                {open.posts.map((post) => {
+                  const category = getCategory(post.category)
+                  return (
+                    <li key={post.slug}>
+                      <span className="text-label-caps font-label-caps text-on-surface-variant block">
+                        {category ? category.label[locale] : post.category} · {formatDate(post.date, locale)}
+                      </span>
+                      <Link
+                        to={postPath(locale, post.slug)}
+                        className="text-body-md font-body-md font-bold text-primary hover:text-brick-accent block mt-1"
+                      >
+                        {post.title}
+                      </Link>
+                      {post.district ? (
+                        <span className="text-caption font-caption text-on-surface-variant block mt-1">{post.district}</span>
+                      ) : null}
+                    </li>
+                  )
+                })}
+              </ul>
+              {/* Fades what is cut off at the bottom, because most systems hide the scrollbar. Below the
+                  last article there is nothing under it, and it is the space that ends the list. */}
+              <div className="sticky bottom-0 h-6 bg-gradient-to-t from-surface from-25% to-surface/0 pointer-events-none" />
+            </div>
+            <button
+              type="button"
+              onClick={closeOpen}
+              aria-label={t(locale, 'map.closePopup')}
+              className="absolute right-0 top-0 w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-primary"
+            >
+              <Icon name="close" size={16} />
+            </button>
+          </div>
         ) : null,
         popupContent
       )}
