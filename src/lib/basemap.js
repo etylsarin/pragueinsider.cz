@@ -287,12 +287,16 @@ function draw(tiles, frame) {
   const stroke = (colour, width, data, more = '') =>
     data ? `<path stroke="${colour}" stroke-width="${(width * GRID).toFixed(0)}"${more} d="${data}"/>` : ''
 
+  // From further out a town is mostly the outlines of its small streets, and they shout down whatever
+  // is drawn on top. So they pale, and then only the main roads keep one.
+  const casing = frame.zoom >= 15 ? PALETTE.casing : PALETTE.casingPale
+  const outlined = frame.zoom >= 14 ? 1 : 3
   const streets = ['0', '1'].map((level) => {
     const drawn = [...roads.entries()].filter(([key]) => key[0] === level).sort(([a], [b]) => (a < b ? -1 : 1)).map(([, road]) => road)
     // A bridge's casing ends square, or its round ends lie across the street it lands on.
     const ends = level === '1' ? ' stroke-linecap="butt"' : ''
     return [
-      ...drawn.filter((road) => road.rank > 0).map((road) => stroke(PALETTE.casing, widthAt(road.width, frame.zoom) + 1.2, road.data, ends)),
+      ...drawn.filter((road) => road.rank >= outlined).map((road) => stroke(casing, widthAt(road.width, frame.zoom) + 1.2, road.data, ends)),
       ...drawn.map((road) => stroke(PALETTE.road, widthAt(road.width, frame.zoom), road.data)),
     ].join('')
   })

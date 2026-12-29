@@ -8,10 +8,10 @@
  * released, and the plate says nothing about where the thing would go.
  *
  * The rule that makes it honest is that the geometry is not invented. Every point is a real
- * coordinate out of `data/places.json`, the basemap underneath is the same Esri tiles the article
- * locator uses, and the article's `cover.source` cites the page the route was taken from — because
- * a line drawn on a map is a claim about where something goes, and a reader is entitled to check
- * it. What is schematic is the join between the points, and the diagram says so on its face.
+ * coordinate out of `data/places.json`, the basemap underneath is the one the article locator is
+ * drawn from, and the article's `cover.source` cites the page the route was taken from — because a
+ * line drawn on a map is a claim about where something goes, and a reader is entitled to check it.
+ * What is schematic is the join between the points, and the diagram says so on its face.
  *
  * Usage:
  *   node scripts/make-diagram.mjs spec.json out.jpg
@@ -50,11 +50,11 @@ import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 import { loadPlaces, foldKey } from './geocode.mjs'
-import { USER_AGENT } from './lib/http.mjs'
 
 const require = createRequire(import.meta.url)
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const { project, TILE } = require(path.join(ROOT, 'src/lib/staticmap.js'))
+const { project, metresPerPixel, openBasemap, tilesFor, draw, svgFile } = require(path.join(ROOT, 'src/lib/basemap.js'))
+const { CREDITS } = require(path.join(ROOT, 'src/config/basemap.js'))
 
 const WIDTH = 2000
 const HEIGHT = 1125
@@ -62,9 +62,8 @@ const HEIGHT = 1125
  *  costs a whole zoom level, and a level too far out is a map of countryside with the route as a
  *  scratch down the middle. */
 const PADDING = { top: 78, right: 175, bottom: 104, left: 175 }
+/** Closer than this the tiles have nothing more to show. */
 const MAX_NATIVE_ZOOM = 16
-const BASE_LAYER =
-  'https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile'
 
 const INK = '#2b241d'
 const GROUND = '#fcf9f8'
@@ -115,39 +114,13 @@ function layout(points, arrows, polyline = []) {
   throw new Error('the points do not fit the frame even at zoom 8')
 }
 
-async function fetchTile(url) {
-  const response = await fetch(url, { headers: { 'User-Agent': USER_AGENT } })
-  if (!response.ok) throw new Error(`${url} → HTTP ${response.status}`)
-  return Buffer.from(await response.arrayBuffer())
-}
-
-/** Stitch the tiles covering the frame. Base layer only — the diagram draws its own labels, and
- *  Esri's would fight them. */
+/** The ground under the drawing, without a name on it: the diagram sets its own, and a map's would
+ *  fight them. */
 async function basemap(zoom, originX, originY) {
-  const jobs = []
-  for (let ty = Math.floor(originY / TILE); ty <= Math.floor((originY + HEIGHT - 1) / TILE); ty += 1) {
-    for (let tx = Math.floor(originX / TILE); tx <= Math.floor((originX + WIDTH - 1) / TILE); tx += 1) {
-      jobs.push({ tx, ty, left: Math.round(tx * TILE - originX), top: Math.round(ty * TILE - originY) })
-    }
-  }
-
-  const composites = []
-  const QUEUE = 6
-  let next = 0
-  await Promise.all(
-    Array.from({ length: Math.min(QUEUE, jobs.length) }, async () => {
-      while (next < jobs.length) {
-        const job = jobs[next++]
-        const buffer = await fetchTile(`${BASE_LAYER}/${zoom}/${job.ty}/${job.tx}`)
-        composites.push({ input: await sharp(buffer).png().toBuffer(), left: job.left, top: job.top })
-      }
-    })
-  )
-
-  return sharp({ create: { width: WIDTH, height: HEIGHT, channels: 3, background: GROUND } })
-    .composite(composites)
-    .png()
-    .toBuffer()
+  const frame = { zoom, originX, originY, width: WIDTH, height: HEIGHT }
+  const tiles = await tilesFor(openBasemap(), frame)
+  if (!tiles) throw new Error('part of the frame is outside our map, see src/config/basemap.js')
+  return sharp(Buffer.from(svgFile(frame, draw(tiles, frame))), { unlimited: true }).png().toBuffer()
 }
 
 /**
@@ -237,7 +210,7 @@ function overlay(spec, points, arrows, scale, route) {
   <path d="M56 ${HEIGHT - 30} v-11 M56 ${HEIGHT - 35} H${56 + scale.pixels} M${56 + scale.pixels} ${HEIGHT - 30} v-11"
         stroke="${INK}" stroke-width="3" fill="none"/>
   <text x="${56 + scale.pixels + 14}" y="${HEIGHT - 27}" font-family="ui-monospace, Menlo, monospace" font-size="22" fill="${INK}">${scale.label}</text>
-  <text x="${WIDTH - 56}" y="${HEIGHT - 27}" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="20" fill="#6b6259">Esri, HERE, Garmin, OpenStreetMap</text>
+  <text x="${WIDTH - 56}" y="${HEIGHT - 27}" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="20" fill="#6b6259">${CREDITS.map(({ name }) => name).join(' · ')} · openstreetmap.org/copyright</text>
 </svg>`)
 }
 
@@ -277,11 +250,10 @@ async function main() {
     return { ...a, x: anchor.x, y: anchor.y }
   })
 
-  const metresPerPixel =
-    (156543.03392 * Math.cos((resolved[0].lat * Math.PI) / 180)) / 2 ** zoom
-  const metres = [5000, 2000, 1000, 500, 200].find((m) => m / metresPerPixel <= 320) || 200
+  const perPixel = metresPerPixel(resolved[0].lat, zoom)
+  const metres = [5000, 2000, 1000, 500, 200].find((m) => m / perPixel <= 320) || 200
   const scale = {
-    pixels: Math.round(metres / metresPerPixel),
+    pixels: Math.round(metres / perPixel),
     label: metres >= 1000 ? `${metres / 1000} km` : `${metres} m`,
   }
 
