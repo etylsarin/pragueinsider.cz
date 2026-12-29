@@ -365,6 +365,10 @@ node scripts/validate-posts.mjs && npm run build
 If validation fails, fix the frontmatter and run again. If the build fails, fix it. **Do not commit
 until both are green.** These two commands are the entire safety net between you and a live site.
 
+A cloud run's build warns that the article maps could not be drawn. That is expected and nothing to
+fix: the map tiles are not among the hosts it may reach, and GitHub draws the maps when it builds
+the push.
+
 ## 8. Commit
 
 Committing is the last thing the desk does, and it is what triggers publication.

@@ -37,7 +37,7 @@ correctness bug, not a style choice.
   from. Only where the artwork *is* the subject, never as the logo of whoever announced the news.
   Vectors live in `assets/`, with their provenance in `assets/README.md`.
 - **A `kind: diagram` is the one picture we draw ourselves.** `scripts/make-diagram.mjs` plots a
-  route over the same Esri basemap the article locator uses, from coordinates that must already be
+  route over the same basemap the article locator uses, from coordinates that must already be
   in `data/places.json` — so a diagram cannot be drawn through a place the desk has not resolved,
   and the geometry is looked up rather than sketched. It needs `credit` (ours) and `source` (the
   page the route came from), because a line on a map is a claim about where something goes. The
@@ -109,8 +109,12 @@ correctness bug, not a style choice.
   Gatsby's spinner. Exit code is 0 and the build is fine. Check the exit code, not the log.
 - `src/config/*` and `src/lib/{paths,cover}.js` are CommonJS because `gatsby-node.js`,
   `gatsby-config.js`, the ESM scripts and React components all consume them. Keep them CommonJS.
-- Leaflet touches `window` at import time, so `src/components/MapView.jsx` is dynamically imported
-  after mount in `src/templates/map.jsx`. Do not hoist that import.
+- `src/components/MapView.jsx` is imported after mount in `src/templates/map.jsx`, because MapLibre
+  needs a browser and weighs more than every other script on the site together. Do not hoist that
+  import. Its worker is a file of its own that webpack only ships because of the `new URL(…)` line,
+  so check a change there on `npm run build` and not only in develop. Gatsby inlines every stylesheet
+  into every page, which is why `global.css` has the few MapLibre rules the page uses and nothing
+  imports the library's own.
 - OG cards are rasterised by sharp via librsvg, which cannot see our webfonts and falls back to
   generic families. That is a known, accepted trade to keep one cover implementation. Do not "fix"
   it by adding a second cover renderer.
@@ -129,13 +133,20 @@ correctness bug, not a style choice.
   The same name can also be two places half a kilometre apart and be right both times —
   "Nákladové nádraží Žižkov" is the freight-yard site and the tram terminus that serves it, and
   the top hit is the yard. Pin the one the story is about.
-- **The article locator is a real map, drawn without Leaflet.** `src/lib/staticmap.js` does the
-  Web Mercator arithmetic and `LocationBox.jsx` renders the tiles as `<image>` in one `<svg>` with
-  `preserveAspectRatio="slice"`, so it server-renders, needs no hydration and scales to whatever
-  width the sidebar has. Same Esri basemap and same `{z}/{y}/{x}` trap as `MapView.jsx`. The
-  mosaic's `VIEW` is cut to about the size it displays at on purpose: widen it and the tiles are
-  downscaled until Esri's baked-in street labels stop being readable, which loses the only thing
-  the panel is for. Look at the panel, not the markup.
+- **The article locator is a real map, drawn while the site is built.** `gatsby-node.js` has
+  `src/lib/staticmap.js` draw one SVG per point into `public/locator/`, and `LocationBox.jsx` sets
+  the names over it in the page's own type, so a reader's browser asks nobody else for anything and
+  the panel works without scripts. `VIEW` is cut to about the size it displays at on purpose: widen
+  it and the names shrink until they stop being readable, which loses the only thing the panel is
+  for. A frame with fewer than three names in it steps back, because a pin in an unnamed field says
+  nothing. Look at the panel, not the markup.
+- **A build without the map tiles fails on GitHub and only warns everywhere else.** The locators come
+  from `tiles.monkilabs.dev`, which the daily routine's allowlist does not have and does not need:
+  there the build says the article maps are missing and finishes, and the push is built again on
+  GitHub, where a missing map stops it before anything is published.
+- **The code may name only the hosts in `CODE_HOSTS`** (`scripts/validate-posts.mjs`). The privacy
+  page promises that articles load nothing from another domain and the map page only its map, so the
+  gate refuses any other address under `src/`. Change the promise first, then the list.
 - **Public funding is not a public-domain licence.** The argument that a visualisation was paid
   for from public money and is therefore free to republish is wrong under Czech law — the studio
   holds the rights even when the city commissioned it, and `úřední dílo` covers statutes and
