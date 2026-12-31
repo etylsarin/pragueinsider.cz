@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "entries": {
     "0048a9286f123fef": {
       "url": "https://www.praha5.cz/pozor-na-vyluku-v-nadrazni",
@@ -85,6 +85,13 @@
       "source": "Zdopravy.cz",
       "firstSeen": "2026-08-28",
       "usedInPost": "bozankaya-trolleybuses-still-unaccepted,bozankaya-trolleybuses-accepted"
+    },
+    "099566a7e517ea65": {
+      "url": "https://zdopravy.cz/praha-nakoupi-20-elektrickych-midibusu-kriteriem-bude-i-sirka-karoserie-kvuli-preplnenym-ulicim-314242",
+      "title": "Praha nakoupí 20 elektrických midibusů. Kritériem bude i šířka karoserie kvůli přeplněným ulicím",
+      "source": "Zdopravy.cz",
+      "firstSeen": "2026-12-31",
+      "usedInPost": "dpp-tenders-20-electric-midibuses"
     },
     "0bac35859776e61d": {
       "url": "https://zdopravy.cz/zablokovana-obnova-libenskeho-soumosti-oziva-tsk-vypsala-zakazku-na-dokonceni-rozestaveneho-torza-302422",
@@ -1240,6 +1247,13 @@
       "source": "Zdopravy.cz",
       "firstSeen": "2026-10-15",
       "usedInPost": "airport-skywalk-cut-back"
+    },
+    "a8bb96a7eaa27a01": {
+      "url": "https://www.dpp.cz/spolecnost/pro-media/tiskove-zpravy/detail/278_3538-dpp-planuje-nakup-az-20-elektrickych-midibusu",
+      "title": "DPP plánuje nákup až 20 elektrických midibusů",
+      "source": "Dopravní podnik hl. m. Prahy (DPP)",
+      "firstSeen": "2026-12-31",
+      "usedInPost": "dpp-tenders-20-electric-midibuses"
     },
     "a9a5d57b6e5e2f29": {
       "url": "https://www.expats.cz/czech-news/article/prague-starts-construction-of-new-tram-line-connecting-strahov-to-city-network",
