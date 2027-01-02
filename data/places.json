@@ -757,6 +757,13 @@
       "district": "Praha 6 – Sedlec",
       "osm": "Roztocká, Sedlec, Praha 6, obvod Praha 6, Praha, 151 00, Česko"
     },
+    "seifertova": {
+      "name": "Seifertova",
+      "lat": 50.08508,
+      "lng": 14.4449,
+      "district": "Praha 3 – Žižkov",
+      "osm": "Seifertova, Žižkov, obvod Praha 3, Praha, 120 09, Česko"
+    },
     "sifarska": {
       "name": "Šífařská",
       "lat": 50.02086,

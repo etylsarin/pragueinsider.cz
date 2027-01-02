@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "entries": {
     "0048a9286f123fef": {
       "url": "https://www.praha5.cz/pozor-na-vyluku-v-nadrazni",
@@ -302,6 +302,13 @@
       "source": "Zdopravy.cz",
       "firstSeen": "2026-09-09",
       "usedInPost": "dedina-parking-house-opens"
+    },
+    "24c8fead72c70636": {
+      "url": "https://zdopravy.cz/nejvetsi-tramvajova-rekonstrukce-ma-zhotovitele-vymena-koleji-na-zizkove-vyjde-na-679-milionu-potrva-rok-a-pul-314405",
+      "title": "Největší tramvajová rekonstrukce má zhotovitele. Výměna kolejí na Žižkově vyjde na 679 milionů, potrvá rok a půl",
+      "source": "Zdopravy.cz",
+      "firstSeen": "2027-01-02",
+      "usedInPost": "seifertova-tram-rebuild-eurovia-679m"
     },
     "2540b3feb58c99e3": {
       "url": "https://zdopravy.cz/past-na-vjezdu-do-prahy-od-severu-k-rozkopane-krizovatce-se-prida-oprava-ctyrpruhove-vypadovky-303245",
